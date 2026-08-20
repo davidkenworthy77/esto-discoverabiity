@@ -9,7 +9,7 @@ slide moves, move its notes with it.
 
 **Timing pressure.** 34 slides in 30 minutes is Take-Off-Talk pace. The
 pre-agreed cuts, in order: fold **S08** (bot mechanics) into **S22** (SEO), then
-fold **S15** (recency) into **S13** (intent) as a callout.
+fold **S16** (recency) into **S14** (intent) as a callout.
 
 **Clicks.** Slides that build are marked ⏎ with the number of clicks. The pips
 in the bottom bar show where you are; `→` finishes the builds before it moves on,
@@ -69,7 +69,7 @@ numbers — was right, so the space it held is still there.
 > the room reads it as ticks, not breathing. It runs on a loop; you don't have to
 > time anything to it.
 
-### S04 · Destination intelligence · 3:15–4:15 · ⏎ 1 click
+### S04 · Destination intelligence · 3:15–4:15 · ⏎ 2 clicks
 - The thesis of the whole session: we stop competing for the click, and start
   supplying the answer
 - The website stops being the destination and becomes Destination Intelligence —
@@ -89,6 +89,11 @@ numbers — was right, so the space it held is still there.
 > on S30 as the conclusion. The diagram sits alone on the left first; the
 > conclusion lands on the right on your click, so the room reads the picture
 > before it is told what it means.
+>
+> Two clicks now, not one. The first box is the defensive half of the thesis —
+> stop chasing the click. The second is the offensive half: the website becomes
+> the *experience*, the thing you can give a traveler that an answer box can't.
+> Land them separately or the room reads ahead of you.
 
 ### S05 · Our goals haven't changed · 4:15–4:45
 - After the anxiety beat — breathe. Our goals have not changed
@@ -124,19 +129,23 @@ numbers — was right, so the space it held is still there.
 
 ### S08 · How a bot reads your site · 5:00–6:00 — **CUT CANDIDATE**
 - Second piece of basics: how these things physically enter and read a website
-- The bot arrives, checks the door — robots.txt, sometimes llms.txt — fetches the
-  HTML, and reads the labels: headings, schema markup, stated facts
+- Walk the route on the right first — the bot arrives, checks the door, fetches
+  the page, reads the labels, then uses or cites you. Five steps, that's the lot
+- Then the checklist on the left: seven things, and none of them are new. This is
+  the same technical hygiene we've been doing for fifteen years
 - Two honest notes: most models still ignore llms.txt, so don't treat publishing
   one as a strategy. And many bots don't run JavaScript — if your content only
   exists after JS runs, they never see it
-- The technicalities that have always existed are still important. They are the
-  basics. Don't skip them
-- Everything we're about to do — perception, fan-out, citations — stands on this
-  plumbing
+- Don't linger. The point of the list is that it's boring and finite — these are
+  the basics, and everything after this slide stands on them
 
 > **If timing runs over,** this folds into S22. Kept separate because the
 > baseline should be stated before going deep, and it inoculates against "but
 > what about robots.txt" derailing Q&A.
+>
+> The two callout boxes are gone. A numbered list of seven already reads as
+> "these are the basics" — a box next to it saying so was the slide explaining
+> its own layout.
 
 ### S09 · Two memories · 6:00–7:15
 - Quick basics so nobody gets left behind — 60 seconds
@@ -161,9 +170,36 @@ numbers — was right, so the space it held is still there.
 > this big *are* the diagram of "there are two of these", and the shape only
 > reads if the words are few. The 10.6 is no longer printed here — you say it,
 > which keeps it a teaser rather than something the room reads ahead of you.
-> Its own slide is S11.
+> Its own slide is S12.
 
-### S10 · Query fan-out, explained · 7:15–8:15 · ⏎ 6 clicks
+### S10 · A third never searches · 7:15–8:15
+- Straight off the back of the question S09 left hanging — which memory do they
+  use? Answer: it depends entirely on which one you asked
+- A third of the time there's no live search at all: 36.3% of responses in our
+  run had no retrieval, composed entirely from training memory
+- Walk the rows. Perplexity searches on every single query — retrieval isn't a
+  decision it makes, it's what the product *is*. AI Overviews are grounded every
+  time they appear, because the user already ran a search
+- ChatGPT is the interesting one: somewhere between a fifth and a third,
+  depending entirely on intent. Ask it something local and it searches about 59%
+  of the time. Ask it "what is" and it drops to about 19%
+- Claude and Gemini lean on memory unless the question forces freshness
+- Land it: for most brand-perception prompts, the answer was baked in at training
+  time. The window to influence it is between knowledge cutoffs, not between crawls
+- Copilot is still answering from an October 2023 worldview. Think about what's
+  changed in your destination since October 2023
+
+> **Why it's built this way:** the old "two of five answers" line was an average
+> standing in for a spread that runs from never to always — and the spread is
+> the finding. The logos let the room find their own tool in the list.
+>
+> **Say the range as a range.** The published ChatGPT figures disagree (31% of
+> prompts, ~18% of conversations, 34.5% of queries) because every vendor
+> measures a different unit. Don't let it harden into one number on stage.
+>
+> **Open item:** cutoffs verified Aug 2026 — re-check the week of the show.
+
+### S11 · Query fan-out, explained · 8:15–9:15 · ⏎ 6 clicks
 - This behavior has a name: query fan-out. The model does not search the phrase
   the traveler typed — it breaks the question into its own searches
 - Walk the cascade: one sentence at the top becomes a spread of searches — one
@@ -179,21 +215,25 @@ numbers — was right, so the space it held is still there.
 > carries a caption naming what that search is reaching for — the intent is the
 > finding, not the strings.
 
-### S11 · Fan-out volume · 8:15–9:15 · ⏎ 1 click
+### S12 · Fan-out volume · 9:15–10:15 · ⏎ 1 click
 - How much fan-out? 10.6 searches behind the average destination question in our data
 - 100% of destination questions triggered at least one live search — not a single
   one went unsearched
-- *(click)* Two philosophies: Gemini searches almost every question but stays close
-  to the wording; ChatGPT searches less often but shatters the question into nine
-  separate hunts
+- *(click)* Two philosophies, in the bars: ChatGPT runs nine searches per prompt
+  to Gemini's under four. Gemini stays close to the traveler's wording; ChatGPT
+  shatters the question into separate hunts
 - So the keyword you optimized for isn't the query being run — it's been split into
   ten queries you've never seen
 - Range is huge: San Diego 5.3, Fort Myers 18.9 per question
 
 > **Why it's built this way:** kills keyword thinking without saying "SEO" once.
 > The left half lands alone and holds; the model comparison arrives on the click.
+>
+> The 97%/73% trigger-rate line was cut from under the bars — those rates are
+> now S10's whole subject, and stating them twice made S10 a repeat. The bars
+> are about *depth per search*; S10 is about *whether it searches at all*.
 
-### S12 · Fan-out, live · 9:15–10:45 · ⏎ 8 clicks
+### S13 · Fan-out, live · 10:15–11:45 · ⏎ 8 clicks
 - Now watch one answer get built, live, in sequence — I'll click through exactly
   what the model did
 - Click 0: the conversation. One question about convention destinations
@@ -212,7 +252,7 @@ numbers — was right, so the space it held is still there.
 > callout. `official site`, `site:` and the years are picked out in every card —
 > that highlighting is the argument, so point at it.
 
-### S13 · What the searches hunt · 10:45–11:30
+### S14 · What the searches hunt · 11:45–12:30
 - Zoom out from one answer to all seventeen thousand searches: what are they hunting?
 - First move, 85% of the time: somebody else's "best of" list. Third-party rankings
   are the model's shortlisting machine
@@ -223,20 +263,22 @@ numbers — was right, so the space it held is still there.
 > Narrate the top bar and the bottom bar only. The middle is there so the shape is
 > honest, not so it gets read out.
 
-### S14 · "Official site" · 11:30–12:30
+### S15 · "Official site" · 12:30–13:30
 - We stripped every place name out of all seventeen thousand searches and counted
   what was left
 - The number one phrase in the entire corpus isn't a season, an activity, or a
   landmark. It's "official site" — 1,115 times
+- The rest of the top five is exactly what you'd expect: national park, ski
+  resorts, convention center, family friendly
 - More than a third of destination questions trigger at least one hunt for an
   official source
 - The machines are literally asking for you by name. The demand is measured and enormous
 - Leave the tension hanging: so does the supply show up? Hold that question — the
   answer is coming
 
-> Demand side of a pair. S18 is the supply side. Don't resolve it here.
+> Demand side of a pair. S19 is the supply side. Don't resolve it here.
 
-### S15 · The bots check the date · 12:30–13:15 — **CUT CANDIDATE**
+### S16 · The bots check the date · 13:30–14:15 — **CUT CANDIDATE**
 - A finding that surprised us: the bots check the date
 - A third of destination questions trigger a recency search — and "2024 2025" is
   literally the seventh most common phrase in the whole corpus. The models type
@@ -246,9 +288,9 @@ numbers — was right, so the space it held is still there.
   and make sure the pages that claim to be current actually are
 - Stale doesn't fail loudly. It just quietly stops being picked
 
-> **If timing runs over,** this folds into S13 as a callout.
+> **If timing runs over,** this folds into S14 as a callout.
 
-### S16 · The rival set · 13:15–14:00
+### S17 · The rival set · 14:15–15:00
 - While it's researching you, the model comparison-shops: 43.5% of all fan-out
   searches name a rival destination
 - When it happens, it averages more than seven rivals per question
@@ -258,7 +300,7 @@ numbers — was right, so the space it held is still there.
 - Ask the room: do you know who YOU'RE being compared against? Most destinations
   have never seen this list
 
-### S17 · Who AI actually reads · 14:00–15:15
+### S18 · Who AI actually reads · 15:00–16:15
 - So who does AI actually read? More than half the evidence: independent blogs and
   small creators
 - Your own site: six percent. Other destinations' websites out-cite yours — 7.7 against 6
@@ -272,7 +314,7 @@ numbers — was right, so the space it held is still there.
 > Two gut punches in order: half the evidence is small independent publishers, and
 > rivals' sites beat yours. Kills the "get us in Travel + Leisure" reflex.
 
-### S18 · The headline · 15:15–16:30 · ⏎ 1 click
+### S19 · The headline · 16:15–17:30 · ⏎ 1 click
 - Here's the supply side of that 1,115: before the traveler names you, 1.4% of the
   citations are your website
 - Four DMOs in the set were cited zero times. Zero — across every category question
@@ -287,7 +329,7 @@ numbers — was right, so the space it held is still there.
 > **Open item:** check with Michael whether Visit Denver can be named on the zero
 > line before this ships.
 
-### S19 · Salesperson → Investigator · 16:30–17:45 · ⏎ 1 click
+### S20 · Salesperson → Investigator · 17:30–18:45 · ⏎ 1 click
 - The most useful frame in this whole session. Same model, two personalities
 - Ask a broad category question — best beach towns in Florida — and it's a
   salesperson: builds a shortlist from best-of lists, leans on awards, praises
@@ -303,21 +345,6 @@ numbers — was right, so the space it held is still there.
   the funnel. Top of funnel: win the lists. Bottom of funnel: answer the investigator
 
 > The full seven-row multiplier table is a **backup slide (S35)** for Q&A.
-
-### S20 · A third never searches · 17:45–18:45
-- Everything so far assumed the model searches. A third of the time, it doesn't:
-  36.3% of responses had no live retrieval at all
-- On a typical five-model run, two of the five answers come entirely from memory —
-  from what the web said about you a year or more ago
-- Those answers are still ranked, still read, still influencing travelers. And
-  nothing you publish this quarter moves them
-- Copilot is still answering from an October 2023 worldview. Think about what's
-  changed in your destination since October 2023
-- So there are two programs, not one: earning citations from the models that
-  search, and earning representation in the memory of the models that don't
-- Representation is a PR and earned-media job — that's how you reach the training data
-
-> **Open item:** cutoffs verified Aug 2026 — re-check the week of the show.
 
 ### S21 · Model personalities · 18:45–19:45
 - Same question, very different readers. ChatGPT is the official-source model:
@@ -535,7 +562,7 @@ only slide in the talk that uses outside data.
 - **Scan-test the S34 QR** on a phone. The code is untouched, but it was cut
   out of a share-card screenshot and nobody has pointed a camera at it yet.
 - **The sources slide** — see the Sources section above.
-- **Visit Denver** — confirm with Michael that it can be named on the S18 zero line.
-- **Model cutoffs** on S20 — verified Aug 2026, re-check the week of the show.
+- **Visit Denver** — confirm with Michael that it can be named on the S19 zero line.
+- **Model cutoffs** on S10 — verified Aug 2026, re-check the week of the show.
 - **Licensed fonts** — Gotham and Citrus Gothic Solid are standing in as
   Montserrat and Gabarito. See `README.md`.

@@ -6,6 +6,7 @@ import {
   DataTable,
   FanOut,
   Loop,
+  ModelRates,
   PanelTitle,
   Photo,
   Pipeline,
@@ -26,6 +27,7 @@ import {
   type FanQuery,
   type FeatureCard,
   type LoopNode,
+  type ModelRate,
   type PipelineStep,
   type RadialNode,
   type RingBand,
@@ -77,7 +79,7 @@ export type Panel =
       at?: number
     }
   | { kind: 'tiles'; tiles: Tile[]; direction?: 'row' | 'column'; at?: number }
-  | { kind: 'list'; title?: string; items: ReactNode[]; size?: 'sm' | 'md'; at?: number }
+  | { kind: 'list'; title?: string; items: ReactNode[]; numbered?: boolean; size?: 'sm' | 'md'; at?: number }
   | {
       kind: 'bigStat'
       value: number | string
@@ -102,7 +104,15 @@ export type Panel =
     }
   | { kind: 'rings'; core: { label: string; sub?: string }; bands: RingBand[]; size?: number; at?: number }
   | { kind: 'loop'; nodes: LoopNode[]; feedback?: string; width?: number; at?: number }
-  | { kind: 'pipeline'; steps: PipelineStep[]; numbered?: boolean; size?: 'sm' | 'md'; at?: number }
+  | {
+      kind: 'pipeline'
+      steps: PipelineStep[]
+      numbered?: boolean
+      direction?: 'horizontal' | 'vertical'
+      size?: 'sm' | 'md'
+      at?: number
+    }
+  | { kind: 'modelRates'; title?: string; rows: ModelRate[]; at?: number }
   | { kind: 'cards'; cards: FeatureCard[]; columns?: 2 | 3 | 4; at?: number }
   /** A picture filling its column. `height` is in canvas px — a column has no
    *  intrinsic height, so without it the image collapses to nothing. */
@@ -249,6 +259,7 @@ function renderPanelBody(panel: Panel, surface: Surface): ReactNode {
         <PlainList
           items={panel.items}
           title={panel.title}
+          numbered={panel.numbered}
           size={panel.size}
           surface={surface}
           at={panel.at}
@@ -325,7 +336,19 @@ function renderPanelBody(panel: Panel, surface: Surface): ReactNode {
         <Pipeline
           steps={panel.steps}
           numbered={panel.numbered}
+          direction={panel.direction}
           size={panel.size}
+          surface={surface}
+          at={panel.at}
+          className="w-full"
+        />
+      )
+
+    case 'modelRates':
+      return (
+        <ModelRates
+          rows={panel.rows}
+          title={panel.title}
           surface={surface}
           at={panel.at}
           className="w-full"

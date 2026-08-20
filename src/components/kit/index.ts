@@ -62,6 +62,10 @@ export {
   type CellValue,
 } from './Blocks'
 
+/* ── Model marks — the AI products, monochrome ──────────────── */
+export { ModelMark, type ModelMarkName } from './ModelMarks'
+export { ModelRates, type ModelRate } from './ModelRates'
+
 /* ── People ─────────────────────────────────────────────────── */
 export { SpeakerCard, SpeakerGrid, Presenter, type Person } from './People'
 

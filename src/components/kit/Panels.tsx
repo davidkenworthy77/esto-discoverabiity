@@ -91,12 +91,22 @@ interface PlainListProps {
   title?: string
   /** Build step the whole list appears on. Items stagger by delay, not clicks. */
   at?: number
+  /** Swap the em-dash marker for 01, 02, 03 — a list the room can count. */
+  numbered?: boolean
   size?: 'sm' | 'md'
   className?: string
 }
 
 /** An em-dashed list on hairlines — the wireframe's workhorse list. */
-export function PlainList({ items, surface, title, at = 0, size = 'md', className = '' }: PlainListProps) {
+export function PlainList({
+  items,
+  surface,
+  title,
+  at = 0,
+  numbered = false,
+  size = 'md',
+  className = '',
+}: PlainListProps) {
   const s = useSurface(surface)
   const t = tone(s)
   const text = size === 'sm' ? 'text-[15px]' : 'text-[17px]'
@@ -105,7 +115,7 @@ export function PlainList({ items, surface, title, at = 0, size = 'md', classNam
       {title && <PanelTitle surface={s}>{title}</PanelTitle>}
       <ul>
         {items.map((item, i) => (
-          <Row key={i} at={at} surface={s} index={i} total={items.length}>
+          <Row key={i} at={at} surface={s} index={i} total={items.length} numbered={numbered}>
             <span className={`font-gotham ${text} leading-[1.45] ${t.subtext}`}>{item}</span>
           </Row>
         ))}
@@ -120,12 +130,14 @@ function Row({
   surface,
   index,
   total,
+  numbered = false,
 }: {
   children: ReactNode
   at: number
   surface: Surface
   index: number
   total: number
+  numbered?: boolean
 }) {
   const t = tone(surface)
   const build = useBuildIn(at, { y: 8, duration: 0.4 })
@@ -133,9 +145,17 @@ function Row({
     <motion.li
       {...build}
       transition={{ ...build.transition, delay: index * 0.05 }}
-      className={`relative border-b py-3.5 pl-7 ${t.border} ${index === total - 1 ? 'border-b-0' : ''}`}
+      className={`relative border-b py-3.5 ${numbered ? 'pl-11' : 'pl-7'} ${t.border} ${index === total - 1 ? 'border-b-0' : ''}`}
     >
-      <span className={`absolute left-0 top-3.5 font-gotham ${t.accent}`}>—</span>
+      {/* Numbers are zero-padded so 01 and 10 share a width and the text edge
+          stays straight — the marker is positioned, not floated. */}
+      {numbered ? (
+        <span className={`font-citrus absolute left-0 top-3 text-[19px] leading-none ${t.accent}`}>
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      ) : (
+        <span className={`absolute left-0 top-3.5 font-gotham ${t.accent}`}>—</span>
+      )}
       {children}
     </motion.li>
   )

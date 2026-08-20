@@ -38,6 +38,7 @@ import {
   SurfaceContext,
   Radial,
   Pipeline,
+  ModelRates,
   FanOut,
   Rings,
   BigCompare,
@@ -397,8 +398,8 @@ const NAV = [
   ['Imagery', ['Arc frame', 'Overlay', 'Split media', 'Photo grid', 'Placeholder']],
   ['Blocks', ['Stat band', 'Big number', 'Feature cards', 'Idea list', 'Process steps', 'Milestone timeline', 'Callout rows', 'Contents list', 'Comparison table', 'Pull quote', 'Speaker grid']],
   ['Charts', ['Bar chart', 'Column chart', 'Donut', 'Metric cards']],
-  ['Diagrams', ['Radial', 'Pipeline', 'Fan-out', 'Rings', 'Big compare', 'Loop', 'Stack', 'Versus']],
-  ['Panels', ['Callout', 'Plain list', 'Data table', 'Search lines', 'Sticker', 'Stat tiles', 'Big stat']],
+  ['Diagrams', ['Radial', 'Pipeline', 'Pipeline · vertical', 'Fan-out', 'Rings', 'Big compare', 'Loop', 'Stack', 'Versus']],
+  ['Panels', ['Callout', 'Plain list', 'Numbered list', 'Model rates', 'Data table', 'Search lines', 'Sticker', 'Stat tiles', 'Big stat']],
   ['Interactive', ['Accordion', 'Tabs']],
 ] as const
 
@@ -1080,6 +1081,19 @@ export default function Kit() {
         </Specimen>
 
         <Specimen
+          name="Pipeline · vertical"
+          code={'<Pipeline direction="vertical" />'}
+          note="The same route turned through ninety degrees, for a narrow column. The step labels get a full line each instead of being squeezed to two words, and the descent reads as a sequence rather than a row of boxes."
+          surfaces={['mist', 'white', 'navy']}
+        >
+          {s => (
+            <Canvas surface={s}>
+              <Pipeline surface={s} direction="vertical" size="sm" steps={[...SAMPLE.pipeline]} />
+            </Canvas>
+          )}
+        </Specimen>
+
+        <Specimen
           name="Fan-out"
           code="<FanOut tiers={…} />"
           note="One traveler sentence at the top and the spread of searches the model actually ran underneath. The queries are monospace because they are machine artefacts — setting them in the brand face would quietly make them look like copy we wrote. Cards deal one per click."
@@ -1250,6 +1264,50 @@ export default function Kit() {
                   'Access & logistics — how to get here, get around, park',
                   'Honest cost & seasonality',
                   'Live status — openings, closures, conditions, recovery',
+                ]}
+              />
+            </Canvas>
+          )}
+        </Specimen>
+
+        <Specimen
+          name="Numbered list"
+          code="<PlainList numbered items={…} />"
+          note="The same list with counted markers instead of em-dashes. Reach for it when the room is meant to be able to hold the length — seven things, finite, none of them optional — rather than read a set of examples."
+          surfaces={['mist', 'white', 'navy']}
+        >
+          {s => (
+            <Canvas surface={s}>
+              <PlainList
+                surface={s}
+                numbered
+                size="sm"
+                items={[
+                  'robots.txt — the doorman: which bots may enter, and where',
+                  'Schema & HTML markup — machine labels on your facts',
+                  'Server-side rendering — if it needs JS, many bots never see it',
+                  'XML sitemap — the full index of what exists',
+                ]}
+              />
+            </Canvas>
+          )}
+        </Specimen>
+
+        <Specimen
+          name="Model rates"
+          code="<ModelRates rows={…} />"
+          note="One row per AI product: mark, name, and how often it actually goes and looks. The marks are drawn monochrome in the slide's ink — six brand colourways would each be off-palette, and the vendor SVGs ship gradients whose ids collide once two of them are inlined on one slide. The rate column holds strings because half these values are architecture, not measurement."
+          surfaces={['mist', 'white', 'navy']}
+        >
+          {s => (
+            <Canvas surface={s}>
+              <ModelRates
+                surface={s}
+                title="How often each one actually goes and looks"
+                rows={[
+                  { mark: 'perplexity', name: 'Perplexity', rate: 'Every query', note: 'retrieval is the product' },
+                  { mark: 'chatgpt', name: 'ChatGPT', rate: '18–35%', highlight: true, note: 'intent decides' },
+                  { mark: 'claude', name: 'Claude', rate: 'Rarely', note: 'internal knowledge first' },
                 ]}
               />
             </Canvas>

@@ -219,14 +219,25 @@ export const deck: Deck = {
       // The diagram is the claim being drawn; the sentence is what it means.
       // Letting the room read the picture first, then landing the words on a
       // click, is the difference between showing a thesis and asserting one.
+      //
+      // Two boxes, two clicks: the first is the defensive half of the thesis
+      // (stop chasing the click), the second the offensive half (the thing
+      // only you can build). Landing them together would let the room read the
+      // second while David is still saying the first, and the turn is the
+      // point. Only the second is `invert` — one conclusion per slide.
       right: {
         kind: 'callouts',
-        at: 1,
         items: [
           {
-            variant: 'invert',
+            at: 1,
             size: 'lg',
             text: 'We stop competing for the click and start supplying the answer. Authority is reclaimed by becoming the trusted source of truth for the destination — for humans and for machines.',
+          },
+          {
+            at: 2,
+            variant: 'invert',
+            size: 'lg',
+            text: 'The website also becomes the experience — providing things to users that many of these other mediums cannot.',
           },
         ],
       },
@@ -343,64 +354,59 @@ export const deck: Deck = {
     },
 
     {
-      /* S08 · 5:00–6:00 — the plumbing, drawn as the route a bot physically
-         walks. CUT CANDIDATE if timing runs over: folds into S22. */
+      /* S08 · 5:00–6:00 — the plumbing, split down the middle: the checklist
+         on the left, the route the bot walks on the right. The two callouts
+         that used to sit here are gone — the list says "these are the basics"
+         more plainly than a box claiming it does, and the "we go deeper next"
+         promise is now carried by S09's question. */
       kind: 'twoCol',
       section: 'Under the hood',
       surface: 'mist',
       eyebrow: 'The mechanics still matter',
       title: 'How a bot physically reads your website',
-      ratio: [1.35, 0.65],
+      ratio: [1, 0.78],
       align: 'top',
       left: {
-        kind: 'group',
-        gap: 'lg',
+        kind: 'list',
+        numbered: true,
+        size: 'sm',
         items: [
-          {
-            kind: 'pipeline',
-            size: 'sm',
-            steps: [
-              { label: 'Bot arrives' },
-              { label: 'Checks the door', sub: 'robots.txt · llms.txt' },
-              { label: 'Fetches the page', sub: 'HTML — often without running JS' },
-              { label: 'Reads the labels', sub: 'headings · schema · facts' },
-              { label: 'Uses or cites' },
-            ],
-          },
-          {
-            kind: 'list',
-            items: [
-              <>
-                <b>robots.txt</b> — the doorman: which bots may enter, and where
-              </>,
-              <>
-                <b>llms.txt</b> — a menu for AI crawlers (honest note: most models still ignore it)
-              </>,
-              <>
-                <b>Schema &amp; HTML markup</b> — machine labels on your facts: events, hours, places, FAQs
-              </>,
-              <>
-                <b>Server-side rendering</b> — if it only exists after JavaScript runs, many bots never see it
-              </>,
-            ],
-          },
+          <>
+            <b>robots.txt</b> — the doorman: which bots may enter, and where
+          </>,
+          <>
+            <b>llms.txt</b> — a menu for AI crawlers (honest note: most models still ignore it)
+          </>,
+          <>
+            <b>Schema &amp; HTML markup</b> — machine labels on your facts: events, hours, places, FAQs
+          </>,
+          <>
+            <b>Server-side rendering</b> — if it only exists after JavaScript runs, many bots never see it
+          </>,
+          <>
+            <b>XML sitemap</b> — the full index of what exists, so nothing is found by luck alone
+          </>,
+          <>
+            <b>Core Web Vitals</b> — a page too slow to fetch is a page that does not get read
+          </>,
+          <>
+            <b>Accessibility</b> — clean structure and real alt text are machine-readable twice over
+          </>,
         ],
       },
+      // Vertical, because the right-hand column is 700-odd pixels wide and the
+      // horizontal pipeline would squeeze five steps into two words each. Down
+      // the page the route also reads as a descent, which is what it is.
       right: {
-        kind: 'callouts',
-        items: [
-          {
-            text: (
-              <>
-                The technicalities that have always existed <b>still matter</b>. They're the basics — skip them and
-                nothing else in this session works.
-              </>
-            ),
-          },
-          {
-            variant: 'invert',
-            text: "We're about to go much deeper — into perception and the techniques each model uses. But it all stands on this plumbing.",
-          },
+        kind: 'pipeline',
+        direction: 'vertical',
+        size: 'sm',
+        steps: [
+          { label: 'Bot arrives' },
+          { label: 'Checks the door', sub: 'robots.txt · llms.txt' },
+          { label: 'Fetches the page', sub: 'HTML — often without running JS' },
+          { label: 'Reads the labels', sub: 'headings · schema · facts' },
+          { label: 'Uses or cites' },
         ],
       },
     },
@@ -454,7 +460,7 @@ export const deck: Deck = {
             items: [
               {
                 variant: 'invert',
-                text: 'Most coverage of "AI search" stops right here. We\'re going deeper: watching each prompt, each search, each source — and chasing the trail.',
+                text: 'A question this leaves me asking is: how do these bots choose which base to use? And how does that influence the way that they search?',
               },
             ],
           },
@@ -463,9 +469,123 @@ export const deck: Deck = {
     },
 
     {
-      /* S10 · 7:15–8:15 — fan-out as a concept. Five cards deal left to right,
+      /* S10 · 7:15–8:15 — pays off S09's question ("which base do they use?")
+         with our own measured number, then answers the obvious follow-up: it
+         depends entirely on which one you asked.
+
+         The old five-model-run callout and the two-programs conclusion are
+         gone. The per-model rows do the first one's job better — "two of five"
+         was an average standing in for a spread that runs from never to
+         always, and the spread is the finding.
+
+         The published rates disagree wildly (Nectiv 31% of prompts, Profound
+         ~18% of conversations, Semrush 34.5% of queries) because everyone
+         measures a different unit. The range is quoted as a range for that
+         reason; do not let it harden into a single number. */
+      kind: 'twoCol',
+      section: 'Under the hood',
+      surface: 'mist',
+      eyebrow: "The answers you can't reach this quarter",
+      title: 'A third of the answers never read the live web at all.',
+      ratio: [0.62, 1],
+      left: {
+        kind: 'group',
+        gap: 'lg',
+        items: [
+          {
+            kind: 'bigStat',
+            value: 36.3,
+            suffix: '%',
+            decimals: 1,
+            label: (
+              <>
+                of model responses were written with <b>no live retrieval</b> — composed entirely from training
+                memory
+              </>
+            ),
+            note: 'range 16.7%–40% per DMO',
+          },
+          { kind: 'spacer', grow: true },
+          {
+            kind: 'callouts',
+            items: [
+              {
+                variant: 'invert',
+                text: (
+                  <>
+                    For most brand-perception prompts, the answer was baked in at training time. The window to
+                    influence it is <b>between knowledge cutoffs</b>, not between crawls.
+                  </>
+                ),
+              },
+            ],
+          },
+        ],
+      },
+      right: {
+        kind: 'group',
+        gap: 'md',
+        items: [
+          // Rates, not a ranking. Perplexity and AI Overviews retrieve by
+          // construction; the others decide. That difference in kind is the
+          // reason the column holds words as often as numbers.
+          {
+            kind: 'modelRates',
+            title: 'How often each one actually goes and looks',
+            rows: [
+              {
+                mark: 'perplexity',
+                name: 'Perplexity',
+                rate: 'Every query',
+                note: 'retrieval is the product — there is no trigger rate to measure',
+              },
+              {
+                mark: 'google',
+                name: 'AI Overviews',
+                rate: 'Always',
+                note: 'grounded whenever it appears — and it appears on ~13% of searches',
+              },
+              {
+                mark: 'chatgpt',
+                name: 'ChatGPT',
+                rate: '18–35%',
+                highlight: true,
+                note: 'intent decides: ~59% on local questions, ~19% on "what is"',
+              },
+              {
+                mark: 'gemini',
+                name: 'Gemini',
+                rate: 'Contextual',
+                note: 'somewhere in the middle; leans on memory unless freshness is demanded',
+              },
+              {
+                mark: 'claude',
+                name: 'Claude',
+                rate: 'Rarely',
+                note: 'internal knowledge first — searches when the query forces it',
+              },
+            ],
+          },
+          {
+            kind: 'table',
+            size: 'sm',
+            columns: ['Frozen worldview examples', 'Knowledge cutoff'],
+            numeric: [1],
+            rows: [
+              { cells: ['Microsoft Copilot (GPT-4o)', 'Oct 2023'], highlight: true },
+              { cells: ['Claude Sonnet 4.6', 'May 2025'] },
+              { cells: ['GPT-5.5', 'Dec 2025'] },
+              { cells: ['Gemini 3.x / Perplexity', 'live retrieval'] },
+            ],
+          },
+        ],
+      },
+    },
+
+    {
+      /* S11 · 8:15–9:15 — fan-out as a concept. Five cards deal left to right,
          one per click, each captioned with what it is reaching for: the intent
-         is the finding, not the strings. S11 is volume; S12 is the live run. */
+         is the finding, not the strings. S12 is volume; S13 is the live run. */
       kind: 'oneCol',
       section: 'Under the hood',
       surface: 'white',
@@ -514,7 +634,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S11 · 8:15–9:15 — two clicks, not one. The 10.6 lands and holds; the
+      /* S12 · 9:15–10:15 — two clicks, not one. The 10.6 lands and holds; the
          model comparison arrives only after the room has sat with it. */
       kind: 'twoCol',
       section: 'Under the hood',
@@ -550,12 +670,11 @@ export const deck: Deck = {
           {
             kind: 'bars',
             at: 1,
-            title: 'Two retrieval philosophies, one answer box',
+            title: 'Two retrieval philosophies',
             data: [
               { label: 'ChatGPT — searches per prompt', value: 9.13, display: '9.13', emphasis: true },
               { label: 'Gemini — searches per prompt', value: 3.71, display: '3.71' },
             ],
-            note: 'Gemini searches on 97% of questions but stays close to the wording. ChatGPT searches on 73% — and when it does, it shatters the question into nine separate hunts.',
           },
           {
             kind: 'table',
@@ -573,7 +692,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S12 · 9:15–10:45 — the live run, dealt one card per click in the order
+      /* S13 · 10:15–11:45 — the live run, dealt one card per click in the order
          the model actually ran them. `site:` operators and "official site" are
          picked out in every card because that is the pattern being named:
          shortlist from rankings → verify with facts → confirm at the source. */
@@ -649,7 +768,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S13 · 10:45–11:30 — zoom out from one answer to all 17,272 searches.
+      /* S14 · 11:45–12:30 — zoom out from one answer to all 17,272 searches.
          Narration is the top bar and the bottom bar only; the middle is there
          so the shape is honest, not so it gets read out. */
       kind: 'twoCol',
@@ -697,8 +816,13 @@ export const deck: Deck = {
     },
 
     {
-      /* S14 · 11:30–12:30 — the demand side. Pairs with S18 as demand/supply,
-         which is why the tension is left hanging rather than answered here. */
+      /* S15 · 12:30–13:30 — the demand side. Pairs with S19 as demand/supply,
+         which is why the tension is left hanging rather than answered here.
+
+         Top five, not six. "travel leisure" ranked fourth on 528 occurrences
+         and is a publication name that survived the place-name strip — an
+         artefact of counting two-word strings, not a thing travelers ask for.
+         Leaving it in invited the one question that derails the slide. */
       kind: 'twoCol',
       section: 'Under the hood',
       surface: 'navy',
@@ -719,9 +843,8 @@ export const deck: Deck = {
           { cells: ['1', 'official site', '1,115'], highlight: true },
           { cells: ['2', 'national park', '689'] },
           { cells: ['3', 'ski resorts', '597'] },
-          { cells: ['4', 'travel leisure', '528'] },
-          { cells: ['5', 'convention center', '469'] },
-          { cells: ['6', 'family friendly', '428'] },
+          { cells: ['4', 'convention center', '469'] },
+          { cells: ['5', 'family friendly', '428'] },
         ],
       },
       right: {
@@ -753,10 +876,10 @@ export const deck: Deck = {
     },
 
     {
-      /* S15 · 12:30–13:15 — the cheapest fix in the talk. The verbatim lines are
+      /* S16 · 13:30–14:15 — the cheapest fix in the talk. The verbatim lines are
          monospace with the years picked out, so the room sees the model typing
          a date rather than being told that it does.
-         CUT CANDIDATE if timing runs over: folds into S13 as a callout. */
+         CUT CANDIDATE if timing runs over: folds into S14 as a callout. */
       kind: 'twoCol',
       section: 'Under the hood',
       surface: 'white',
@@ -807,7 +930,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S16 · 13:15–14:00 — plants curiosity about their own rival set. The
+      /* S17 · 14:15–15:00 — plants curiosity about their own rival set. The
          "who the model checked" column is the slide; the percentages are just
          permission to believe it. */
       kind: 'twoCol',
@@ -854,7 +977,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S17 · 14:00–15:15 — two gut punches in order: half the evidence is small
+      /* S18 · 15:00–16:15 — two gut punches in order: half the evidence is small
          independent publishers, and rivals' sites out-cite yours. The DMO bar is
          deliberately not emphasised — it is the small one, and making it loud
          would undercut the point. */
@@ -906,7 +1029,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S18 · 15:15–16:30 — THE slide, and the only one on coral: a colourway
+      /* S19 · 16:15–17:30 — THE slide, and the only one on coral: a colourway
          that appears nowhere else in Part 1, so the fact the rest of the session
          rests on gets a colour of its own. Two builds — say the numbers, then
          stop talking for three seconds before the conclusion lands. */
@@ -938,7 +1061,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S19 · 16:30–17:45 — the most useful frame in the session. Not a
+      /* S20 · 17:30–18:45 — the most useful frame in the session. Not a
          symmetrical comparison: the investigator panel takes the accent rule and
          the heavier weight, because that is the mode that changes what the room
          writes on Monday. The full multiplier table is a backup slide. */
@@ -986,76 +1109,6 @@ export const deck: Deck = {
           <b>answerable with a page nobody has written.</b>
         </>
       ),
-    },
-
-    {
-      /* S20 · 17:45–18:45 — pays off the S09 knowledge-base basics with our own
-         measured number, and splits the work into two programs. */
-      kind: 'twoCol',
-      section: 'Under the hood',
-      surface: 'mist',
-      eyebrow: "The answers you can't reach this quarter",
-      title: 'A third of the answers never read the live web at all.',
-      ratio: [0.6, 1],
-      left: {
-        kind: 'bigStat',
-        value: 36.3,
-        suffix: '%',
-        decimals: 1,
-        label: (
-          <>
-            of model responses were written with <b>no live retrieval</b> — composed entirely from training memory
-          </>
-        ),
-        note: 'range 16.7%–40% per DMO, n=17',
-      },
-      right: {
-        kind: 'group',
-        gap: 'md',
-        items: [
-          {
-            kind: 'callouts',
-            items: [
-              {
-                text: (
-                  <>
-                    On a typical five-model run, <b>two of the five answers</b> come from what the model already
-                    believed about your destination — set by what the web said about you a year or more ago. Still
-                    ranked. Still read. Unmovable by anything you publish this quarter.
-                  </>
-                ),
-              },
-            ],
-          },
-          {
-            kind: 'table',
-            size: 'sm',
-            columns: ['Frozen worldview examples', 'Knowledge cutoff'],
-            numeric: [1],
-            rows: [
-              { cells: ['Microsoft Copilot (GPT-4o)', 'Oct 2023'], highlight: true },
-              { cells: ['Claude Sonnet 4.6', 'May 2025'] },
-              { cells: ['GPT-5.5', 'Dec 2025'] },
-              { cells: ['Gemini 3.x / Perplexity', 'live retrieval'] },
-            ],
-          },
-          {
-            kind: 'callouts',
-            items: [
-              {
-                variant: 'invert',
-                text: (
-                  <>
-                    Two different programs: earning <b>citations</b> from the models that search, and earning{' '}
-                    <b>representation</b> in the training data of the models that don't. PR and earned media is how
-                    you reach the second one.
-                  </>
-                ),
-              },
-            ],
-          },
-        ],
-      },
     },
 
     {
@@ -1697,9 +1750,9 @@ export const deck: Deck = {
        ═══════════════════════════════════════════════════════════════════ */
 
     {
-      /* S35 · backup — the full mode-flip table, pulled out of S19 so that slide
+      /* S35 · backup — the full mode-flip table, pulled out of S20 so that slide
          could stay a concept. This is the answer to the Q&A question that asks
-         for the numbers behind the two personas. Every figure is from S19. */
+         for the numbers behind the two personas. Every figure is from S20. */
       kind: 'twoCol',
       section: 'Backup',
       surface: 'white',

@@ -251,6 +251,10 @@ interface PipelineProps {
   at?: number
   /** Number each step. Off for the plumbing flow, on for the section map. */
   numbered?: boolean
+  /** Run the steps down a column instead of across. A vertical pipeline is
+   *  what a narrow half-slide wants — the route reads as a descent, and the
+   *  step labels get their own line instead of being squeezed to two words. */
+  direction?: 'horizontal' | 'vertical'
   size?: 'sm' | 'md'
   className?: string
 }
@@ -260,13 +264,22 @@ interface PipelineProps {
  * question→answer pipeline that maps Part 1, and again for the physical route
  * a crawler takes through a site.
  */
-export function Pipeline({ steps, surface, at = 0, numbered = false, size = 'md', className = '' }: PipelineProps) {
+export function Pipeline({
+  steps,
+  surface,
+  at = 0,
+  numbered = false,
+  direction = 'horizontal',
+  size = 'md',
+  className = '',
+}: PipelineProps) {
   const s = useSurface(surface)
   const t = tone(s)
   const label = size === 'sm' ? 'text-[13px]' : 'text-[15px]'
+  const vertical = direction === 'vertical'
 
   return (
-    <div className={`flex items-stretch ${className}`}>
+    <div className={`flex ${vertical ? 'flex-col items-stretch' : 'items-stretch'} ${className}`}>
       {steps.map((step, i) => (
         <PipelineCell
           key={step.label}
@@ -276,6 +289,7 @@ export function Pipeline({ steps, surface, at = 0, numbered = false, size = 'md'
           at={at}
           surface={s}
           numbered={numbered}
+          vertical={vertical}
           labelSize={label}
           toneRef={t}
         />
@@ -290,6 +304,7 @@ function PipelineCell({
   last,
   at,
   numbered,
+  vertical,
   labelSize,
   toneRef: t,
 }: {
@@ -299,6 +314,7 @@ function PipelineCell({
   at: number
   surface: Surface
   numbered: boolean
+  vertical: boolean
   labelSize: string
   toneRef: ReturnType<typeof tone>
 }) {
@@ -310,9 +326,9 @@ function PipelineCell({
     <motion.div
       {...build}
       transition={{ ...build.transition, delay: index * 0.1 }}
-      className="flex flex-1 items-center"
+      className={vertical ? 'flex flex-col items-stretch' : 'flex flex-1 items-center'}
     >
-      <div className={`flex-1 px-5 py-4 ${t.card}`}>
+      <div className={`${vertical ? '' : 'flex-1'} px-5 py-4 ${t.card}`}>
         {numbered && (
           <span className={`font-citrus block leading-none text-[26px] ${t.accent}`}>
             {String(index + 1).padStart(2, '0')}
@@ -323,13 +339,16 @@ function PipelineCell({
         </span>
         {step.sub && <span className={`font-gotham mt-1.5 block text-[12px] leading-tight ${t.faint}`}>{step.sub}</span>}
       </div>
+      {/* The dotted travel line, turned through ninety degrees. Note the axis
+          swap has to happen in both the size and the repeat: a `repeat-x` rule
+          on a 3px-wide strip draws exactly one dot. */}
       {!last && (
         <div
-          className={`h-[3px] w-8 shrink-0 ${t.accent}`}
+          className={`shrink-0 ${t.accent} ${vertical ? 'h-5 w-[3px] self-start ml-5' : 'h-[3px] w-8'}`}
           style={{
             backgroundImage: 'radial-gradient(circle, currentColor 1.5px, transparent 1.6px)',
-            backgroundSize: '9px 3px',
-            backgroundRepeat: 'repeat-x',
+            backgroundSize: vertical ? '3px 9px' : '9px 3px',
+            backgroundRepeat: vertical ? 'repeat-y' : 'repeat-x',
           }}
         />
       )}

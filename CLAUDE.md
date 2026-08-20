@@ -32,6 +32,8 @@ npm run build      # tsc -b && vite build — must pass before anything ships
 | `src/components/kit/build.ts` | Click-through builds. Read this before adding one. |
 | `src/components/kit/Diagrams.tsx` | Radial, FanOut, Rings, Loop, BigCompare, Pipeline, Stack, Versus. |
 | `src/components/kit/Panels.tsx` | Callout, PlainList, DataTable, SearchLines, Sticker, tiles. |
+| `src/components/kit/ModelMarks.tsx` | The AI products as logos. Monochrome, always — see below. |
+| `src/components/kit/ModelRates.tsx` | Mark + name + how often that model actually retrieves. |
 | `src/components/Slide.tsx` | The 1600 × 900 canvas, the gutter and the footer chrome. |
 | `src/components/Stage.tsx` | Present / scroll modes, keyboard nav, the scaling. |
 | `src/components/Layouts.tsx` | Whole-slide templates (title, section, agenda, statement, closing). |
@@ -59,6 +61,11 @@ npm run build      # tsc -b && vite build — must pass before anything ships
   block, and `invertBg` / `invertText` are the conclusion panel. Writing
   `text-esto-white` next to `accentBg` is a bug — on a Capitol or Navy slide the
   accent is Sky Blue, and white on Sky Blue is about 2:1.
+- **Third-party logos are monochrome.** `ModelMark` draws every AI product in
+  `currentColor` and flattens each vendor SVG to one path. Two reasons, and the
+  second is the one that bit: six brand colourways would each be off-palette,
+  *and* the vendor files ship gradients whose ids go global once inlined, so two
+  marks on a slide collide on `lobe-icons-gemini-fill-0` and repaint each other.
 - **Builds are computed, never declared.** A slide owns as many clicks as the
   highest `at` in its own data (`slideBuilds` in `render.tsx`). Add a fan-out
   card and the slide gains a click for free. Never hand-write a count.
@@ -145,8 +152,8 @@ Tracked in full at the bottom of `SPEAKER-NOTES.md`. The short version:
 - **The sources slide.** The per-slide micro-type was removed; every source line
   is preserved verbatim in `SOURCES` at the top of `content.tsx`, in deck order,
   ready to build one end slide from.
-- **Visit Denver** on S18 — confirm it can be named on the zero line.
-- **Model cutoffs** on S20 — verified Aug 2026, re-check the week of the show.
+- **Visit Denver** on S19 — confirm it can be named on the zero line.
+- **Model cutoffs** on S10 — verified Aug 2026, re-check the week of the show.
 - **Licensed fonts.** Gotham and Citrus Gothic Solid are stand-ins right now
   (Montserrat and Gabarito). See the `@font-face` block in `src/index.css`.
 - **Real photography.** David's headshot (S02) and the LinkedIn QR (S34) are
@@ -154,4 +161,4 @@ Tracked in full at the bottom of `SPEAKER-NOTES.md`. The short version:
   skyline shots, which the brand guide discourages — placeholders, not choices.
   Every other photo slot renders `PhotoPlaceholder` on purpose.
 - **Timing.** 34 slides in 30 minutes. The pre-agreed cuts, in order: fold S08
-  into S22, then fold S15 into S13.
+  into S22, then fold S16 into S14.
