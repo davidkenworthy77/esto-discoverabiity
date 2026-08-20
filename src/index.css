@@ -1,0 +1,126 @@
+/* ══════════════════════════════════════════════════════════
+   ESTO 2026 — type
+   Gotham and Citrus Gothic Solid are both licensed faces and
+   neither is on Google Fonts. These two are the stand-ins the
+   Tailwind stacks fall back to. To ship the real thing, put
+   the licensed .woff2 files in public/esto/fonts/, uncomment
+   the @font-face block below, and delete nothing else — the
+   stacks in tailwind.config.js already name the real faces
+   first, so they take over the moment they load.
+   ══════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Gabarito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/*
+@font-face {
+  font-family: 'Gotham';
+  src: url('/esto/fonts/Gotham-Book.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham';
+  src: url('/esto/fonts/Gotham-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham';
+  src: url('/esto/fonts/Gotham-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham';
+  src: url('/esto/fonts/Gotham-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Citrus Gothic Solid';
+  src: url('/esto/fonts/CitrusGothic-Solid.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+body {
+  font-family: Gotham, Montserrat, Helvetica, Arial, sans-serif;
+  background: #003055;
+  color: #003055;
+}
+
+/* The deck owns the viewport in present mode; never show a stray scrollbar
+   behind a letterboxed slide. */
+body[data-present='true'] {
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════════════════════
+   PRINT / PDF EXPORT
+   "Print → Save as PDF" is the export path. Slides print one
+   per landscape page at the same 16:9 the screen uses.
+   ══════════════════════════════════════════════════════════ */
+@media print {
+  @page {
+    size: 297mm 167mm; /* 16:9 landscape — one slide per page */
+    margin: 0;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto;
+    background: #fff;
+    overflow: visible !important;
+  }
+
+  /* Brand colour is the whole point — force backgrounds to render. */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Never capture a mid-flight scroll reveal. */
+  [data-revealed],
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .print-slide {
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+  }
+
+  /* Screen-only chrome. */
+  .print-hide {
+    display: none !important;
+  }
+
+  img,
+  svg {
+    break-inside: avoid;
+  }
+}

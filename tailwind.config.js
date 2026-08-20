@@ -1,0 +1,58 @@
+/** @type {import('tailwindcss').Config} */
+
+/**
+ * ESTO 2026 brand tokens — the single source of truth for colour and type.
+ *
+ * Every value here comes from `assets-source/ESTO26_BrandGuidelines.pdf` or
+ * the client's own PowerPoint theme. A hex value written anywhere else in this
+ * repo is a bug: change it here and the whole deck follows.
+ */
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        /**
+         * Both ESTO typefaces are licensed and are NOT on Google Fonts, so each
+         * stack names the real face first and a close free stand-in second.
+         * Drop licensed .woff2 files into `public/esto/fonts/` and declare them
+         * in `src/index.css` — nothing else has to change.
+         *
+         * Citrus Gothic Solid → headers and titles ONLY (brand guide, p.7).
+         * Gotham → everything else. Book is body copy; Medium/Bold/Black carry
+         * emphasis. Weight, never underlines or drop shadows.
+         */
+        citrus: ['"Citrus Gothic Solid"', 'Gabarito', '"Arial Rounded MT Bold"', 'sans-serif'],
+        gotham: ['Gotham', 'Montserrat', 'Helvetica', 'Arial', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+      colors: {
+        esto: {
+          /* PRIMARY — backgrounds, headlines, key graphics, signage */
+          sky: '#00AEEF', // PMS 2995
+          capitol: '#3256A6', // PMS 7687
+          /* PRIMARY / WEB — nav, footers, text-heavy areas, overlays */
+          navy: '#003055', // UST Brand Dark Blue, PMS 2965
+          /* ACCENT — highlights, callouts, buttons, secondary graphics */
+          coral: '#E64A34', // PMS 7417
+          red: '#C02A22', // Liberty Red, PMS 1795
+          /* Balance and breathing room */
+          white: '#FFFFFF',
+          /* Neutral fill, taken from the client's own PowerPoint theme
+             (accent5). The only non-guideline colour in the system. */
+          mist: '#EAEAEA',
+        },
+      },
+      borderRadius: {
+        /* Primary CTA pill — brand guide, p.13 ("Rounded Corners: 35px"). */
+        esto: '35px',
+      },
+      spacing: {
+        /* The fixed slide canvas. See src/components/Slide.tsx. */
+        canvasW: '1600px',
+        canvasH: '900px',
+      },
+    },
+  },
+  plugins: [],
+}

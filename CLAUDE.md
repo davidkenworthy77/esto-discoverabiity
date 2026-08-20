@@ -1,0 +1,157 @@
+# Beyond Search — working notes
+
+David's ESTO 2026 session, in U.S. Travel's ESTO brand. React 19 + Vite +
+Tailwind, no back end.
+
+**The copy is not ours.** It comes from the wireframe document and David has
+signed it off. Layout, diagrams, colour and build order are ours to decide;
+words are not. If a slide needs different words, ask.
+
+Read `README.md` first — it covers what this is, how the canvas works and how to
+write a slide. This file covers *how to work in it*.
+
+## Commands
+
+```bash
+npm run dev        # http://localhost:5178
+npm run typecheck  # tsc -b, fast feedback
+npm run build      # tsc -b && vite build — must pass before anything ships
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `tailwind.config.js` | The brand tokens. The only place a hex value may appear. |
+| `src/deck/content.tsx` | **The deck.** Plain data — one object per slide. |
+| `SPEAKER-NOTES.md` | What David says, keyed by slide number. Move it when a slide moves. |
+| `src/deck/types.ts` | The slide kinds. Adding a kind starts here. |
+| `src/deck/panels.tsx` | The panel vocabulary — what goes in a column. |
+| `src/deck/render.tsx` | Data → slides. One arm per kind; per-kind defaults live here. |
+| `src/deck/archive.tsx` | The layout appendix, kept as backup slides after Q&A. |
+| `src/components/kit/build.ts` | Click-through builds. Read this before adding one. |
+| `src/components/kit/Diagrams.tsx` | Radial, FanOut, Rings, Loop, BigCompare, Pipeline, Stack, Versus. |
+| `src/components/kit/Panels.tsx` | Callout, PlainList, DataTable, SearchLines, Sticker, tiles. |
+| `src/components/Slide.tsx` | The 1600 × 900 canvas, the gutter and the footer chrome. |
+| `src/components/Stage.tsx` | Present / scroll modes, keyboard nav, the scaling. |
+| `src/components/Layouts.tsx` | Whole-slide templates (title, section, agenda, statement, closing). |
+| `src/components/kit/` | The block library. `index.ts` is the barrel. |
+| `src/components/kit/theme.ts` | Surfaces. The colour rules are encoded here. |
+| `src/pages/Kit.tsx` | The style library at `/kit`. |
+| `assets-source/` | The client's originals — brand guide PDF, PowerPoint template, logo SVG. |
+
+## Conventions
+
+- **The deck is data.** A new slide is an object in `content.tsx`, never new
+  JSX. If a slide needs a shape the kinds cannot express, add a kind and its
+  render arm — do not inline layout into the content file. `custom` is the
+  escape hatch and every use of it is a slide that cannot be restyled from the
+  tokens alone; keep it rare.
+- **No hex values outside `tailwind.config.js`.** Six colours, two typefaces.
+  An off-palette colour in a component is a bug.
+- **Blocks are pure content.** No slide chrome, always take a `surface` prop,
+  animate in on mount. New blocks get exported from `kit/index.ts` and added to
+  `/kit`.
+- **Never pick an accent colour by eye.** Ask `tone(surface)`. It already knows
+  that coral is illegal on white and Sky Blue is illegal on coral. Four inks,
+  and they are not interchangeable: `accent` is type *in* the accent colour,
+  `accentBg` is a block *of* it, `accentText` is the ink that reads **on** that
+  block, and `invertBg` / `invertText` are the conclusion panel. Writing
+  `text-esto-white` next to `accentBg` is a bug — on a Capitol or Navy slide the
+  accent is Sky Blue, and white on Sky Blue is about 2:1.
+- **Builds are computed, never declared.** A slide owns as many clicks as the
+  highest `at` in its own data (`slideBuilds` in `render.tsx`). Add a fan-out
+  card and the slide gains a click for free. Never hand-write a count.
+- Comments here explain *why*, not *what*, and several record a trap that cost
+  real time. Match that register — don't strip them.
+
+## Traps
+
+These are all things that have already gone wrong here.
+
+- **Tailwind class order beats attribute order.** `<Photo className="absolute
+  inset-0" />` did nothing, because `Photo`'s own wrapper carries `relative` and
+  Tailwind emits `.relative` *after* `.absolute`. A component that positions
+  another component must wrap it in its own positioned div, not pass a position
+  class down.
+- **Framer owns `transform` while it animates.** A `motion.div` with an
+  `animate` scale (or `y`, or `x`) silently discards a `transform: translate(…)`
+  set in `style`. This has now bitten three separate diagrams. Centre things
+  with `left` / `top` arithmetic or a Tailwind `-translate-x-1/2` class, never
+  with an inline transform — see `ARC_GEOMETRY` in `Media.tsx` and the core
+  positioning in `Diagrams.tsx`.
+- **One `transition` cannot serve two animations.** A looping seven-second pulse
+  and a half-second fade-in on the same element means the fade also takes seven
+  seconds, and the label sits ghosted for most of the slide. Split them across
+  two nested elements — see `RadialLabel`.
+- **`pathLength` and `strokeDasharray` are the same property.** Framer's
+  `pathLength` rewrites the dash array, so a dashed connector cannot also draw
+  itself on. The dashes are the brand's travel line; they win.
+- **Percentage heights collapse inside a flex column.** A bar sized
+  `height: 58%` resolves against a parent whose own height comes from its
+  content, so it renders at zero. Chart marks are sized in pixels for this
+  reason.
+- **Percentage padding resolves against *width*, not height.** `pt-[30%]` on
+  the 1600-wide canvas is 480px, not 270. The arc layouts use pixels.
+- **Colour and layout must not share a `className`.** They did on `DottedRule`,
+  so passing a spacing class dropped the accent — and a rule with no colour is
+  invisible rather than obviously wrong, which is why nobody noticed.
+- **Content must clear the footer.** `Slide` adds `CHROME_GUTTER` at the bottom
+  when the logo and slide number are showing. A block that positions itself
+  absolutely has to respect that itself.
+- **A split or arc slide has two grounds.** The footer marks land on different
+  colours in each corner, so those slides pass `chromeSide` to keep both on the
+  half that reads.
+- **A component must never invent build steps.** `Pipeline` gave each of its
+  boxes `at + i`, but `panelBuilds` only counted the panel's own `at` — so S07
+  and S09 reported zero clicks and stranded three boxes off the end of a slide
+  that could never reach them. Only the author creates clicks, by writing `at`;
+  a component staggers with a transition `delay`. The one exception is `FanOut`,
+  where dealing the cards one at a time *is* the slide — and `panelBuilds` knows
+  about it explicitly.
+- **A presenter clicks the middle of the slide.** The stage used to advance only
+  on the outer fifth, so a click in the middle did nothing and the whole build
+  system read as broken. Click anywhere goes forward; the left eighth goes back.
+- **A debug flag must never persist.** `?still=1` turns every build off, and the
+  mode effect in `Deck.tsx` was carrying it through every URL rewrite — so a link
+  copied mid-screenshot disabled the builds permanently, and a deck with no
+  builds looks exactly like a deck whose builds are broken. It is now stripped
+  from the URL on mount and shows a `STILL` badge in the bar while it is on.
+- **The hash was write-only.** The slide number was published to the URL but only
+  read at mount, so editing `#12` or following a link into an open deck did
+  nothing. `Stage` now listens for `hashchange`, with an `ignoreHash` ref so its
+  own writes do not bounce back.
+
+## Verifying changes
+
+Visual work is checked in the browser, not asserted. `.claude/launch.json`
+defines the `esto` dev server; start it, then check `/kit` for library changes
+and `/` for the deck. Flip a specimen through its surfaces — a block that only
+works on white is not finished.
+
+Add `?still=1` when capturing screenshots. Entrance animations are driven by
+`requestAnimationFrame`, which a backgrounded tab throttles, so a freshly
+mounted slide can sit at opacity zero until the tab is foregrounded again — a
+blank screenshot is usually that, not a broken block. Confirm with
+`getComputedStyle` before chasing it.
+
+## Open
+
+Tracked in full at the bottom of `SPEAKER-NOTES.md`. The short version:
+
+- **Scan-test the S34 QR** on a phone before the show. It was cropped out of a
+  LinkedIn share card and squared up with a quiet zone; the code itself is
+  untouched, but nobody has pointed a camera at it yet.
+- **The sources slide.** The per-slide micro-type was removed; every source line
+  is preserved verbatim in `SOURCES` at the top of `content.tsx`, in deck order,
+  ready to build one end slide from.
+- **Visit Denver** on S18 — confirm it can be named on the zero line.
+- **Model cutoffs** on S20 — verified Aug 2026, re-check the week of the show.
+- **Licensed fonts.** Gotham and Citrus Gothic Solid are stand-ins right now
+  (Montserrat and Gabarito). See the `@font-face` block in `src/index.css`.
+- **Real photography.** David's headshot (S02) and the LinkedIn QR (S34) are
+  in. The two Philadelphia images came out of the client's PowerPoint and are
+  skyline shots, which the brand guide discourages — placeholders, not choices.
+  Every other photo slot renders `PhotoPlaceholder` on purpose.
+- **Timing.** 34 slides in 30 minutes. The pre-agreed cuts, in order: fold S09
+  into S22, then fold S15 into S13.
