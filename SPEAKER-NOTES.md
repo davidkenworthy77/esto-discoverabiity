@@ -8,7 +8,7 @@ on screen; this holds the words you say. They are keyed by slide number — if a
 slide moves, move its notes with it.
 
 **Timing pressure.** 34 slides in 30 minutes is Take-Off-Talk pace. The
-pre-agreed cuts, in order: fold **S09** (bot mechanics) into **S22** (SEO), then
+pre-agreed cuts, in order: fold **S08** (bot mechanics) into **S22** (SEO), then
 fold **S15** (recency) into **S13** (intent) as a callout.
 
 **Clicks.** Slides that build are marked ⏎ with the number of clicks. The pips
@@ -122,7 +122,23 @@ numbers — was right, so the space it held is still there.
 - First, 90 seconds of basics so everyone's on the same page — then we go deeper
   than the basics ever go
 
-### S08 · Two memories · 5:00–6:15
+### S08 · How a bot reads your site · 5:00–6:00 — **CUT CANDIDATE**
+- Second piece of basics: how these things physically enter and read a website
+- The bot arrives, checks the door — robots.txt, sometimes llms.txt — fetches the
+  HTML, and reads the labels: headings, schema markup, stated facts
+- Two honest notes: most models still ignore llms.txt, so don't treat publishing
+  one as a strategy. And many bots don't run JavaScript — if your content only
+  exists after JS runs, they never see it
+- The technicalities that have always existed are still important. They are the
+  basics. Don't skip them
+- Everything we're about to do — perception, fan-out, citations — stands on this
+  plumbing
+
+> **If timing runs over,** this folds into S22. Kept separate because the
+> baseline should be stated before going deep, and it inoculates against "but
+> what about robots.txt" derailing Q&A.
+
+### S09 · Two memories · 6:00–7:15
 - Quick basics so nobody gets left behind — 60 seconds
 - One: the knowledge base. Nearly every piece of content on the internet has been
   consumed and lives in the model's memory — including everything it ever read
@@ -146,22 +162,6 @@ numbers — was right, so the space it held is still there.
 > reads if the words are few. The 10.6 is no longer printed here — you say it,
 > which keeps it a teaser rather than something the room reads ahead of you.
 > Its own slide is S11.
-
-### S09 · How a bot reads your site · 6:15–7:15 — **CUT CANDIDATE**
-- Second piece of basics: how these things physically enter and read a website
-- The bot arrives, checks the door — robots.txt, sometimes llms.txt — fetches the
-  HTML, and reads the labels: headings, schema markup, stated facts
-- Two honest notes: most models still ignore llms.txt, so don't treat publishing
-  one as a strategy. And many bots don't run JavaScript — if your content only
-  exists after JS runs, they never see it
-- The technicalities that have always existed are still important. They are the
-  basics. Don't skip them
-- Everything we're about to do — perception, fan-out, citations — stands on this
-  plumbing
-
-> **If timing runs over,** this folds into S22. Kept separate because the
-> baseline should be stated before going deep, and it inoculates against "but
-> what about robots.txt" derailing Q&A.
 
 ### S10 · Query fan-out, explained · 7:15–8:15 · ⏎ 6 clicks
 - This behavior has a name: query fan-out. The model does not search the phrase

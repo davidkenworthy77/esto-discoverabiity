@@ -244,7 +244,6 @@ export const deck: Deck = {
       align: 'stretch',
       eyebrow: 'Before anyone panics',
       title: "Our goals haven't changed.",
-      sub: 'The mission is the mandate. The methods are the moment.',
       body: {
         kind: 'group',
         gap: 'lg',
@@ -344,64 +343,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S08 · 5:00–6:15 — the 60-second refresher. Two equal panels because the
-         two memories are genuinely equal; the invert bar underneath is where
-         the session departs from every other one this week. */
-      kind: 'oneCol',
-      section: 'Under the hood',
-      surface: 'white',
-      eyebrow: 'The 60-second refresher',
-      title: 'Every model has two ways of knowing you.',
-      body: {
-        kind: 'group',
-        gap: 'md',
-        items: [
-          {
-            // Trimmed to one sentence each and given real height. Two cards this
-            // size are a diagram of "there are two of these", and the shape only
-            // reads if they are big and the words are few.
-            kind: 'row',
-            minHeight: 360,
-            items: [
-              {
-                kind: 'callouts',
-                fill: true,
-                items: [
-                  {
-                    title: '1 · The knowledge base',
-                    size: 'lg',
-                    text: "Nearly everything ever published on the internet has been consumed into the model's training.",
-                  },
-                ],
-              },
-              {
-                kind: 'callouts',
-                fill: true,
-                items: [
-                  {
-                    title: '2 · Live search',
-                    size: 'lg',
-                    text: 'When the bot needs a current answer, it goes out and searches the internet — just like we would.',
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            kind: 'callouts',
-            items: [
-              {
-                variant: 'invert',
-                text: 'Most coverage of "AI search" stops right here. We\'re going deeper: watching each prompt, each search, each source — and chasing the trail.',
-              },
-            ],
-          },
-        ],
-      },
-    },
-
-    {
-      /* S09 · 6:15–7:15 — the plumbing, drawn as the route a bot physically
+      /* S08 · 5:00–6:00 — the plumbing, drawn as the route a bot physically
          walks. CUT CANDIDATE if timing runs over: folds into S22. */
       kind: 'twoCol',
       section: 'Under the hood',
@@ -458,6 +400,63 @@ export const deck: Deck = {
           {
             variant: 'invert',
             text: "We're about to go much deeper — into perception and the techniques each model uses. But it all stands on this plumbing.",
+          },
+        ],
+      },
+    },
+
+    {
+      /* S09 · 6:00–7:15 — the 60-second refresher. Two equal panels because the
+         two memories are genuinely equal; the invert bar underneath is where
+         the session departs from every other one this week. */
+      kind: 'oneCol',
+      section: 'Under the hood',
+      surface: 'white',
+      eyebrow: 'The 60-second refresher',
+      title: 'Every model has two ways of knowing you.',
+      body: {
+        kind: 'group',
+        gap: 'md',
+        items: [
+          {
+            // Trimmed to one sentence each and given real height. Two cards this
+            // size are a diagram of "there are two of these", and the shape only
+            // reads if they are big and the words are few.
+            kind: 'row',
+            minHeight: 360,
+            items: [
+              {
+                kind: 'callouts',
+                fill: true,
+                items: [
+                  {
+                    title: '1 · The knowledge base',
+                    size: 'lg',
+                    text: "Nearly everything ever published on the internet has been consumed into the model's training.",
+                  },
+                ],
+              },
+              {
+                kind: 'callouts',
+                fill: true,
+                items: [
+                  {
+                    title: '2 · Live search',
+                    size: 'lg',
+                    text: 'When the bot needs a current answer, it goes out and searches the internet — just like we would.',
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            kind: 'callouts',
+            items: [
+              {
+                variant: 'invert',
+                text: 'Most coverage of "AI search" stops right here. We\'re going deeper: watching each prompt, each search, each source — and chasing the trail.',
+              },
+            ],
           },
         ],
       },
@@ -990,7 +989,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S20 · 17:45–18:45 — pays off the S08 knowledge-base basics with our own
+      /* S20 · 17:45–18:45 — pays off the S09 knowledge-base basics with our own
          measured number, and splits the work into two programs. */
       kind: 'twoCol',
       section: 'Under the hood',
@@ -1112,7 +1111,7 @@ export const deck: Deck = {
 
     {
       /* S22 · 19:45–20:30 — SEO moved two levels down. The depth chart is the
-         evidence; the plumbing list is S09 with stakes attached. */
+         evidence; the plumbing list is S08 with stakes attached. */
       kind: 'twoCol',
       section: 'Under the hood',
       surface: 'mist',

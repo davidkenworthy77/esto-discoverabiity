@@ -104,7 +104,7 @@ These are all things that have already gone wrong here.
   half that reads.
 - **A component must never invent build steps.** `Pipeline` gave each of its
   boxes `at + i`, but `panelBuilds` only counted the panel's own `at` — so S07
-  and S09 reported zero clicks and stranded three boxes off the end of a slide
+  and S08 reported zero clicks and stranded three boxes off the end of a slide
   that could never reach them. Only the author creates clicks, by writing `at`;
   a component staggers with a transition `delay`. The one exception is `FanOut`,
   where dealing the cards one at a time *is* the slide — and `panelBuilds` knows
@@ -153,5 +153,5 @@ Tracked in full at the bottom of `SPEAKER-NOTES.md`. The short version:
   in. The two Philadelphia images came out of the client's PowerPoint and are
   skyline shots, which the brand guide discourages — placeholders, not choices.
   Every other photo slot renders `PhotoPlaceholder` on purpose.
-- **Timing.** 34 slides in 30 minutes. The pre-agreed cuts, in order: fold S09
+- **Timing.** 34 slides in 30 minutes. The pre-agreed cuts, in order: fold S08
   into S22, then fold S15 into S13.
