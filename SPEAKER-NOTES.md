@@ -397,6 +397,8 @@ numbers — was right, so the space it held is still there.
 ### S25 · Swim lanes · 22:00–23:00
 - Same destination, same models, same week — a 60-point swing depending on which
   question gets asked
+- The headline no longer prints the number, so **say it**: swim lanes aren't a
+  metaphor, they're a 60-point spread. The two tiles underneath are the proof
 - Tell the Fort Myers story: 90% visibility for shelling and beaches. 1% for
   outdoor adventure. Same beaches
 - Park City: 100% on trip logistics, 6% on luxury and dining
@@ -443,6 +445,10 @@ numbers — was right, so the space it held is still there.
 - Own the center. Defend your rings. Choose your edges — I'll show you what I mean
 - 15-second beat, straight through
 
+> The "are we tracking the destination — or the DMO?" sticker is off this slide
+> and stays on S23 alone. Asked twice it reads as a slide template rather than a
+> question — and Part 3 answers it rather than poses it.
+
 ### S29 · The rings · 24:45–25:50
 - Another way to read the spread you just saw: every destination lives at the
   center of its own rings
@@ -466,11 +472,6 @@ numbers — was right, so the space it held is still there.
 ### S30 · Ownability · 25:50–26:50
 - So what's the fuel for pushing out a ring? What can you give the models that
   nobody else can?
-- Start with what they say they want: the #1 factor behind recommendations is
-  accessibility — first for 11 of 21 destinations. Flights, drive times, transit,
-  walkability
-- And the model can only weigh accessibility it can find stated somewhere. If your
-  drive times aren't written down, they don't exist
 - The unfakeable facts: access, honest cost, live status, facilities data, real
   local knowledge — no OTA, no blogger, no rival can supply these
 - Here's the diagram from the start of the session again — Destination Intelligence
@@ -480,6 +481,11 @@ numbers — was right, so the space it held is still there.
 
 > The "emerging segments" beat lives here verbally: use owned facts to enter
 > adjacent rings.
+>
+> **The accessibility stat is off the slide** — it was a second argument competing
+> with the list for the same attention. If you still want it, say it as a way into
+> the first list item: accessibility ranked #1 for 11 of 21 DMOs, and the model can
+> only weigh accessibility it can find stated somewhere.
 
 ### S31 · Write answers, not ads · 26:50–27:50
 - What actually earns citations on a DMO site? Write answers, not ads
@@ -503,11 +509,16 @@ numbers — was right, so the space it held is still there.
   questions hunt for proof — then fade once you're named. Use them where they work
 - Structure: FAQs written as real traveler questions, fact sheets, fast facts. The
   machine-first formats
-- And then taste — the thing that survives synthesis. Why-whistler and
+- Read the three off the box, counted: one, authority gets you retrieved. Two,
+  trust gets you cited. Three, taste gets you chosen. In that order
+- Then land taste — the thing that survives synthesis. Why-whistler and
   history-of-west-hollywood are both top-cited pages. Voice and point of view still
   matter; at the individual level that's personalization
-- The order matters: authority gets you retrieved, trust gets you cited, taste gets
-  you chosen. Taste without authority is invisible
+
+> The triplet is numbered and now leads the right-hand column, because the *order*
+> is the argument — run together as one sentence the room heard three parallel
+> options instead of three rungs. "Taste without authority is invisible" came off
+> the slide; it is still the right thing to say out loud after the taste box.
 
 ### S33 · Close · 28:45–29:45
 - Five numbers to walk out with — read them, slowly: 10.6 searches behind every

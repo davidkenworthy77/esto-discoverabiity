@@ -103,6 +103,11 @@ These are all things that have already gone wrong here.
 - **Colour and layout must not share a `className`.** They did on `DottedRule`,
   so passing a spacing class dropped the accent — and a rule with no colour is
   invisible rather than obviously wrong, which is why nobody noticed.
+- **A `fill` callout must wrap its children.** `fill` makes the box a flex
+  column, which promotes every child of that column to a flex item — so a
+  sentence written as a fragment gets its `<b>` runs pushed onto their own
+  lines. `Callout` now wraps content in a single div when filling. The bug hid
+  for weeks because the only two `fill` callouts in the deck were plain strings.
 - **Content must clear the footer.** `Slide` adds `CHROME_GUTTER` at the bottom
   when the logo and slide number are showing. A block that positions itself
   absolutely has to respect that itself.

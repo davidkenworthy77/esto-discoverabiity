@@ -1304,7 +1304,7 @@ export const deck: Deck = {
       section: 'Destination visibility',
       surface: 'mist',
       eyebrow: 'Same destination · same models · same week',
-      title: "Swim lanes aren't a metaphor. They're a 60-point spread.",
+      title: "Swim lanes aren't a metaphor.",
       ratio: [1, 0.6],
       left: {
         kind: 'group',
@@ -1380,10 +1380,14 @@ export const deck: Deck = {
             ],
           },
           {
+            // `row` already stretches its cells; it is the callout inside the
+            // cell that has to be told to fill it. Without `fill`, two boxes of
+            // unequal copy sit at unequal heights and read as unequal claims.
             kind: 'row',
             items: [
               {
                 kind: 'callouts',
+                fill: true,
                 items: [
                   {
                     text: (
@@ -1398,6 +1402,7 @@ export const deck: Deck = {
               },
               {
                 kind: 'callouts',
+                fill: true,
                 items: [
                   {
                     text: (
@@ -1447,7 +1452,10 @@ export const deck: Deck = {
       label: 'Part 3 of 3',
       title: 'How we win',
       sub: 'Own the center. Defend your rings. Choose your edges.',
-      sticker: 'Are we tracking the destination — or the DMO?',
+      // No sticker here. It opened Part 2 on S23 and was repeated to bookend
+      // measurement and strategy — but asked twice it reads as a slide
+      // template rather than a question, and Part 3 answers it rather than
+      // poses it. S23 keeps it.
       aside: {
         kind: 'rings',
         size: 300,
@@ -1525,20 +1533,6 @@ export const deck: Deck = {
         kind: 'group',
         gap: 'lg',
         items: [
-          {
-            kind: 'callouts',
-            items: [
-              {
-                text: (
-                  <>
-                    <b>The #1 factor the models say drives their recommendation: accessibility.</b> Ranked first
-                    for 11 of 21 DMOs — flights, drive times, transit, walkability. The model can only weigh
-                    accessibility <b>it can find stated somewhere.</b>
-                  </>
-                ),
-              },
-            ],
-          },
           {
             kind: 'list',
             title: 'The facts only you hold',
@@ -1682,9 +1676,37 @@ export const deck: Deck = {
           },
         ],
       },
+      // The triplet now leads and is counted, because the order *is* the
+      // argument — a run-on sentence let the room hear three parallel options
+      // instead of three rungs. Numbered inside the invert box rather than as a
+      // `list` panel: this is still the rehearsed line of the back half and it
+      // has to keep the conclusion treatment, and a list on hairlines would
+      // demote it to evidence. The numerals are the invert ink at reduced
+      // opacity — `accent` on `invertBg` is the illegal pairing.
       right: {
         kind: 'callouts',
         items: [
+          {
+            variant: 'invert',
+            size: 'lg',
+            text: (
+              <>
+                <ol>
+                  {[
+                    'Authority gets you retrieved.',
+                    'Trust gets you cited.',
+                    'Taste gets you chosen.',
+                  ].map((line, i) => (
+                    <li key={line} className="flex gap-3">
+                      <span className="font-citrus shrink-0 opacity-60">{i + 1}.</span>
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ol>
+                <span className="mt-3 block opacity-70">In that order.</span>
+              </>
+            ),
+          },
           {
             text: (
               <>
@@ -1693,11 +1715,6 @@ export const deck: Deck = {
                 at the individual level.
               </>
             ),
-          },
-          {
-            variant: 'invert',
-            size: 'lg',
-            text: 'Authority gets you retrieved. Trust gets you cited. Taste gets you chosen. In that order — taste without authority is invisible.',
           },
         ],
       },

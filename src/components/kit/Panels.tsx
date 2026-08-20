@@ -78,7 +78,14 @@ export function Callout({
           {title}
         </p>
       )}
-      {children}
+      {/* `fill` turns the box into a flex column, which makes every child of
+          that column a flex item — so a sentence written as a fragment gets its
+          <b> runs promoted to block-level and each one lands on its own line.
+          Filling therefore has to wrap the content in a single element. Without
+          the wrapper the bug only shows on callouts whose text is rich, which
+          is why it survived: the two `fill` callouts on S09 are plain strings
+          and look perfect. */}
+      {fill ? <div>{children}</div> : children}
     </motion.div>
   )
 }
