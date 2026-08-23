@@ -52,7 +52,7 @@ const INKS: Record<LogoVariant, LogoInk> = {
  * The brand guide is blunt about this: the white lockup goes on any background
  * that is not white or transparent (p.3). Sky Blue is light enough to tempt you
  * into the full-colour version — don't; the capitol-blue letterforms disappear
- * into it and the sky-blue "U.S. Travel's" vanishes outright.
+ * into it and the sky-blue "U.S. Travel" vanishes outright.
  */
 export function logoVariantFor(surface: Surface): LogoVariant {
   return surface === 'white' || surface === 'mist' ? 'primary' : 'white'
@@ -68,9 +68,16 @@ interface EstoLogoProps {
 }
 
 /**
- * The ESTO 2026 lockup: "U.S. TRAVEL'S" over "est" + the wayfinder pin, on a
+ * The ESTO 2026 lockup: "U.S. TRAVEL" over "est" + the wayfinder pin, on a
  * dotted rule. Traced from the client's own artwork, so the letterforms are
  * theirs — only the inks are ours to choose.
+ *
+ * One exception, at David's instruction: the client's artwork reads "U.S.
+ * Travel'S" and this lockup drops the "'s". The apostrophe and the final s were
+ * their own paths, so the remaining letterforms are untouched — but note the
+ * top line no longer ends flush with the "t" of "est", which is how the
+ * original was drawn. Left-alignment with the "e" is preserved, and that is the
+ * edge the eye actually reads.
  */
 export function EstoLogo({ variant = 'primary', width = 200, bare = false, className = '' }: EstoLogoProps) {
   const ink = INKS[variant]
@@ -85,7 +92,7 @@ export function EstoLogo({ variant = 'primary', width = 200, bare = false, class
         width={width}
         height={(width * 120.6) / 223}
         role="img"
-        aria-label="U.S. Travel's ESTO 2026"
+        aria-label="U.S. Travel ESTO 2026"
         style={{ display: 'block' }}
       >
         {/* wayfinder pin */}
@@ -106,7 +113,7 @@ export function EstoLogo({ variant = 'primary', width = 200, bare = false, class
           <line x1="187.4" y1="119.3" x2="187.4" y2="119.3" />
         </g>
 
-        {/* "U.S. TRAVEL'S" */}
+        {/* "U.S. TRAVEL" */}
         <g fill={ink.mark}>
           <path d="M1.8,12.2V1.8H5v10.3c0,3.4,1.7,5.2,4.6,5.2c2.8,0,4.5-1.7,4.5-5V1.8h3.2v10.3c0,5.4-3,8.1-7.8,8.1 C4.8,20.2,1.8,17.5,1.8,12.2z" />
           <path d="M20.7,16.4h3.4v3.5h-3.4V16.4z" />
@@ -118,8 +125,6 @@ export function EstoLogo({ variant = 'primary', width = 200, bare = false, class
           <path d="M97.4,6.3h3.4l3.7,10l3.7-10h3.3L105.8,20H103L97.4,6.3z" />
           <path d="M112.6,13.1L112.6,13.1c0-3.9,2.8-7.2,6.7-7.2c4.3,0,6.5,3.4,6.5,7.3c0,0.3,0,0.6-0.1,0.9h-10 c0.3,2.2,1.9,3.5,3.9,3.5c1.5,0,2.6-0.6,3.7-1.6l1.8,1.6c-1.3,1.5-3.1,2.6-5.6,2.6C115.6,20.2,112.6,17.3,112.6,13.1z M122.7,12.1 c-0.2-2-1.4-3.6-3.5-3.6c-1.9,0-3.3,1.5-3.5,3.6H122.7z" />
           <path d="M129.1,1h3.1v18.9h-3.1V1z" />
-          <path d="M135.4,7.8c1.6-0.3,2.3-1.1,2.2-2.4h-1.3V1.8h3.4v3c0,2.9-1.4,4.1-4,4.3L135.4,7.8z" />
-          <path d="M141.6,18.1L143,16c1.5,1.1,3.1,1.7,4.5,1.7c1.3,0,2.1-0.6,2.1-1.5v0c0-1.1-1.4-1.4-3.1-1.9 c-2-0.6-4.3-1.4-4.3-4v0c0-2.6,2.1-4.2,4.9-4.2c1.7,0,3.6,0.6,5,1.5l-1.2,2.2c-1.3-0.8-2.7-1.3-3.9-1.3c-1.2,0-1.9,0.6-1.9,1.4v0 c0,1,1.5,1.4,3.1,1.9c2,0.6,4.2,1.5,4.2,4v0c0,2.9-2.2,4.3-5.1,4.3C145.5,20.2,143.3,19.5,141.6,18.1z" />
         </g>
 
         {/* "est" */}
