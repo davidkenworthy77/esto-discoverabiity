@@ -20,9 +20,9 @@ import type { Deck } from './types'
      · S01–S06   open — credential, landscape, thesis, the constant, agenda
      · S07–S22   Part 1, under the hood: how AI discovery actually runs
      · S23–S27   Part 2, destination visibility: the metric that replaces traffic
-     · S28–S33   Part 3, how we win: rings, ownability, content
-     · S34       Q&A
-     · S35+      backup — the mode-flip table, then the layout archive
+     · S29–S34   Part 3, how we win: rings, ownability, content
+     · S35       Q&A
+     · S36+      backup — the mode-flip table, then the layout archive
 
    Builds (click-through reveals) are never declared by hand — a slide owns as
    many clicks as the highest `at` in its own data. See render.tsx.
@@ -186,7 +186,7 @@ export const deck: Deck = {
     {
       /* S04 · 3:15–4:15 — the thesis. Same diagram as S03, centre swapped and
          arrows reversed: you are no longer one of the surfaces being sampled,
-         you are the source they all draw from. Returns as the conclusion on S30. */
+         you are the source they all draw from. Returns as the conclusion on S31. */
       kind: 'twoCol',
       section: 'Thesis',
       surface: 'capitol',
@@ -1234,7 +1234,7 @@ export const deck: Deck = {
 
     {
       /* S23 · 20:30–21:15 — the sticker frames the whole measurement section
-         before any chart appears, and returns on S28 so the same question
+         before any chart appears, and returns on S29 so the same question
          bookends measurement and strategy. */
       kind: 'part',
       section: 'Destination visibility',
@@ -1304,7 +1304,7 @@ export const deck: Deck = {
 
     {
       /* S25 · 22:00–23:00 — the 60-point spread. This IS the ring drop-off of
-         S29 viewed by lane, which is why S29 narrates as "another way to read
+         S30 viewed by lane, which is why S30 narrates as "another way to read
          the spread" rather than as new data. */
       kind: 'twoCol',
       section: 'Destination visibility',
@@ -1364,7 +1364,14 @@ export const deck: Deck = {
     {
       /* S26 · 23:00–23:45 — the finding almost nobody has clocked, made
          diagrammatic. A straight chain would only show causation; the return arc
-         is what makes it a trap you can be stuck outside of. */
+         is what makes it a trap you can be stuck outside of.
+
+         Three clicks: the loop, then each box. The loop has to be walked out
+         loud before either reading of it lands, and the two boxes are separate
+         claims — one about which searches fire, one about perception being
+         measurable — so they arrive separately. The loop is one click, not four:
+         `Loop` staggers its own nodes on a delay, and a component that invented
+         build steps is the trap that stranded three Pipeline boxes. */
       kind: 'oneCol',
       section: 'Destination visibility',
       surface: 'white',
@@ -1376,6 +1383,7 @@ export const deck: Deck = {
         items: [
           {
             kind: 'loop',
+            at: 1,
             width: 1360,
             feedback: "and the answer becomes tomorrow's memory",
             nodes: [
@@ -1394,6 +1402,7 @@ export const deck: Deck = {
               {
                 kind: 'callouts',
                 fill: true,
+                at: 2,
                 items: [
                   {
                     text: (
@@ -1409,6 +1418,7 @@ export const deck: Deck = {
               {
                 kind: 'callouts',
                 fill: true,
+                at: 3,
                 items: [
                   {
                     text: (
@@ -1447,11 +1457,27 @@ export const deck: Deck = {
       ],
     },
 
+    {
+      /* S28 · 24:30–24:50 — the elephant. One word, the size of the room, and
+         the last beat of Part 2 before the Part 3 divider.
+
+         Nothing else on the slide by David's instruction: the phrase "the
+         elephant in the room" is his to say, not the slide's to print, and a
+         one-word statement only works if it is genuinely the only thing there.
+         Navy because S27 is the deck's brightest slide and S30 is the capitol
+         divider — dropping to the darkest surface between them is the full stop
+         the beat needs, and it keeps three capitol slides from running together. */
+      kind: 'statement',
+      section: 'Destination visibility',
+      surface: 'navy',
+      title: 'Personalization.',
+    },
+
     /* ══ PART 3 · HOW WE WIN ════════════════════════════════════════════ */
 
     {
-      /* S28 · 24:30–24:45 — the rings appear small here and open full-screen on
-         S29, so the motif is recognised before it is explained. */
+      /* S29 · 24:50–25:05 — the rings appear small here and open full-screen on
+         S30, so the motif is recognised before it is explained. */
       kind: 'part',
       section: 'How we win',
       surface: 'capitol',
@@ -1471,7 +1497,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S29 · 24:45–25:50 — the geometry is the claim: control is a radius.
+      /* S30 · 25:05–26:10 — the geometry is the claim: control is a radius.
          Honesty guardrail — the Whistler ring labels are illustrative and the
          table numbers are the real ladders. Narrated as "another way to read the
          spread" so S25's data is not double-counted. */
@@ -1497,6 +1523,7 @@ export const deck: Deck = {
         items: [
           {
             kind: 'table',
+            at: 1,
             size: 'sm',
             title: 'The drop-off is measured, not metaphorical',
             columns: ['One ring out…', 'Inner', 'Outer'],
@@ -1510,6 +1537,7 @@ export const deck: Deck = {
           },
           {
             kind: 'callouts',
+            at: 1,
             items: [
               {
                 text: "At the core you control the answer. At the edge you're one of hundreds — blandly praised (97% positive out here, remember) and barely present. Praise without presence is worthless.",
@@ -1525,7 +1553,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S30 · 25:50–26:50 — the S04 diagram returns, smaller and on the right,
+      /* S31 · 26:10–27:10 — the S04 diagram returns, smaller and on the right,
          as the conclusion rather than the claim. Twenty minutes ago it was an
          assertion; here it is what the evidence adds up to. */
       kind: 'twoCol',
@@ -1548,6 +1576,7 @@ export const deck: Deck = {
               'Live status — openings, closures, conditions, recovery',
               'Facilities data — the convention-center square footage that won the last answer',
               'Neighborhood & itinerary knowledge no OTA can fake',
+              "Perspective — a local's point of view on the destination, which nobody can synthesise",
             ],
           },
         ],
@@ -1558,6 +1587,7 @@ export const deck: Deck = {
         items: [
           {
             kind: 'radial',
+            at: 1,
             arrows: 'out',
             width: 560,
             height: 330,
@@ -1568,6 +1598,7 @@ export const deck: Deck = {
             kind: 'callouts',
             items: [
               {
+                at: 1,
                 variant: 'invert',
                 text: 'Stop trying to be the loudest voice about your destination. Be the only source for the things only you know.',
               },
@@ -1578,7 +1609,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S31 · 26:50–27:50 — "content still rules supreme" made concrete. Both
+      /* S32 · 27:10–28:10 — "content still rules supreme" made concrete. Both
          hero examples (a plain FAQ, a media kit) are cheap to replicate, which
          is the point for a room full of small-budget DMOs. */
       kind: 'twoCol',
@@ -1640,7 +1671,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S32 · 27:50–28:45 — ordered by the machine's reading order. The closing
+      /* S33 · 28:10–29:05 — ordered by the machine's reading order. The closing
          triplet is the rehearsed line of the back half. */
       kind: 'twoCol',
       section: 'How we win',
@@ -1693,6 +1724,7 @@ export const deck: Deck = {
         kind: 'callouts',
         items: [
           {
+            at: 1,
             variant: 'invert',
             size: 'lg',
             text: (
@@ -1714,6 +1746,7 @@ export const deck: Deck = {
             ),
           },
           {
+            at: 1,
             text: (
               <>
                 <b>Taste is what survives synthesis.</b> Perspective, point of view, "why Whistler" — the voice
@@ -1727,7 +1760,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S33 · 28:45–29:45 — recap only, by design. The five tiles are the
+      /* S34 · 29:05–30:05 — recap only, by design. The five tiles are the
          hallway summary people repeat at lunch; the line is the only thing that
          has to survive the walk to the elevator. */
       kind: 'close',
@@ -1758,7 +1791,7 @@ export const deck: Deck = {
     },
 
     {
-      /* S34 · 29:45 — Q&A. Everything after this slide is backup. */
+      /* S35 · 30:05 — Q&A. Everything after this slide is backup. */
       kind: 'closing',
       section: 'Q&A',
       surface: 'navy',
@@ -1773,7 +1806,7 @@ export const deck: Deck = {
        ═══════════════════════════════════════════════════════════════════ */
 
     {
-      /* S35 · backup — the full mode-flip table, pulled out of S20 so that slide
+      /* S36 · backup — the full mode-flip table, pulled out of S20 so that slide
          could stay a concept. This is the answer to the Q&A question that asks
          for the numbers behind the two personas. Every figure is from S20. */
       kind: 'twoCol',

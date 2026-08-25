@@ -151,7 +151,7 @@ blank screenshot is usually that, not a broken block. Confirm with
 
 Tracked in full at the bottom of `SPEAKER-NOTES.md`. The short version:
 
-- **Scan-test the S34 QR** on a phone before the show. It was cropped out of a
+- **Scan-test the S35 QR** on a phone before the show. It was cropped out of a
   LinkedIn share card and squared up with a quiet zone; the code itself is
   untouched, but nobody has pointed a camera at it yet.
 - **The sources slide.** The per-slide micro-type was removed; every source line
@@ -162,9 +162,10 @@ Tracked in full at the bottom of `SPEAKER-NOTES.md`. The short version:
   week of the show; the table dates faster than anything else in the deck.
 - **Licensed fonts.** Gotham and Citrus Gothic Solid are stand-ins right now
   (Montserrat and Gabarito). See the `@font-face` block in `src/index.css`.
-- **Real photography.** David's headshot (S02) and the LinkedIn QR (S34) are
+- **Real photography.** David's headshot (S02) and the LinkedIn QR (S35) are
   in. The two Philadelphia images came out of the client's PowerPoint and are
   skyline shots, which the brand guide discourages — placeholders, not choices.
   Every other photo slot renders `PhotoPlaceholder` on purpose.
-- **Timing.** 34 slides in 30 minutes. The pre-agreed cuts, in order: fold S08
-  into S22, then fold S16 into S14.
+- **Timing.** 35 slides, and the run of show now ends at 30:05 — S28 added 20
+  seconds that were not taken from anywhere. The pre-agreed cuts, in order: fold
+  S08 into S22, then fold S16 into S14. S28 is a third and cheaper cut.

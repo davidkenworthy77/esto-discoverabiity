@@ -7,9 +7,12 @@ This file is the companion to `src/deck/content.tsx`. The deck holds the words
 on screen; this holds the words you say. They are keyed by slide number — if a
 slide moves, move its notes with it.
 
-**Timing pressure.** 34 slides in 30 minutes is Take-Off-Talk pace. The
+**Timing pressure.** 35 slides in 30 minutes is Take-Off-Talk pace, and the run
+of show now ends at **30:05** — S28 (the elephant) added 20 seconds that were
+not taken from anywhere. The
 pre-agreed cuts, in order: fold **S08** (bot mechanics) into **S22** (SEO), then
-fold **S16** (recency) into **S14** (intent) as a callout.
+fold **S16** (recency) into **S14** (intent) as a callout. S28 is a third and
+cheaper cut — the line survives as a spoken bridge with no slide at all.
 
 **Clicks.** Slides that build are marked ⏎ with the number of clicks. The pips
 in the bottom bar show where you are; `→` finishes the builds before it moves on,
@@ -86,7 +89,7 @@ numbers — was right, so the space it held is still there.
 
 > **Why it's built this way:** the same diagram as S03 with the centre swapped
 > and the arrows reversed. The audience sees it twice more — here as a claim, and
-> on S30 as the conclusion. The diagram sits alone on the left first; the
+> on S31 as the conclusion. The diagram sits alone on the left first; the
 > conclusion lands on the right on your click, so the room reads the picture
 > before it is told what it means.
 >
@@ -348,7 +351,7 @@ numbers — was right, so the space it held is still there.
 - Why this matters: it tells you WHAT to write based on WHERE the traveler is in
   the funnel. Top of funnel: win the lists. Bottom of funnel: answer the investigator
 
-> The full seven-row multiplier table is a **backup slide (S35)** for Q&A.
+> The full seven-row multiplier table is a **backup slide (S36)** for Q&A.
 
 ### S21 · Model personalities · 18:45–19:45
 - Same question, very different readers. ChatGPT is the official-source model:
@@ -413,7 +416,7 @@ numbers — was right, so the space it held is still there.
 - Choosing your lanes is now a measured decision with a 60-point delta attached —
   not a strategy-offsite vibe
 
-### S26 · Perception is upstream · 23:00–23:45
+### S26 · Perception is upstream · 23:00–23:45 · ⏎ 3 clicks
 - Here's the part almost nobody has clocked: what the model believes decides what
   the model searches
 - The knowledge base writes fewer answers these days — but it still shapes the
@@ -444,7 +447,31 @@ numbers — was right, so the space it held is still there.
 
 ## Part 3 · How we win
 
-### S28 · Divider · 24:30–24:45
+### S28 · The elephant in the room · 24:30–24:50 · **NEW**
+- One word on the screen. Let it sit before you say anything
+- "There's an elephant in the room, and we haven't talked about it yet"
+- Everything so far has been about being *found* — visibility, perception,
+  citations. None of it survives contact with the fact that every answer is
+  assembled for one person
+- Two travelers ask the same question and get different answers. There is no
+  ranking to hold, no position to defend — the answer is built per person
+- Don't resolve it here. This is the question Part 3 spends ten minutes answering:
+  own the center, and personalization has to draw from you
+
+> **Why it's built this way:** one word, no eyebrow, no subline — David's call,
+> and a one-word statement only works if it is genuinely the only thing on the
+> slide. The phrase "the elephant in the room" is his to say, not the slide's to
+> print.
+>
+> Navy because S27 is the deck's brightest slide and S29 is the capitol divider:
+> dropping to the darkest surface between them is the full stop the beat needs,
+> and it stops three capitol slides running together.
+>
+> **Timing.** This slide is the 20 seconds that push the close from 29:45 to
+> 30:05. If the room is tight, this is a cheap cut — the line survives as a
+> spoken bridge into Part 3 with no slide at all.
+
+### S29 · Divider · 24:50–25:05
 - Part three: where do you actually fight?
 - Own the center. Defend your rings. Choose your edges — I'll show you what I mean
 - 15-second beat, straight through
@@ -453,7 +480,7 @@ numbers — was right, so the space it held is still there.
 > and stays on S23 alone. Asked twice it reads as a slide template rather than a
 > question — and Part 3 answers it rather than poses it.
 
-### S29 · The rings · 24:45–25:50
+### S30 · The rings · 25:05–26:10 · ⏎ 1 click
 - Another way to read the spread you just saw: every destination lives at the
   center of its own rings
 - At the core — your name — you have recognition, recall, and control: 37% of the
@@ -473,13 +500,16 @@ numbers — was right, so the space it held is still there.
 > numbers are the real ladders. Narrate as "another way to read the spread" so
 > S25's data isn't double-counted.
 
-### S30 · Ownability · 25:50–26:50
+### S31 · Ownability · 26:10–27:10 · ⏎ 1 click
 - So what's the fuel for pushing out a ring? What can you give the models that
   nobody else can?
 - The unfakeable facts: access, honest cost, live status, facilities data, real
   local knowledge — no OTA, no blogger, no rival can supply these
-- Here's the diagram from the start of the session again — Destination Intelligence
-  at the center. Twenty minutes ago it was a claim. Now it's earned
+- And the last one on the list is the one machines cannot synthesise at all: a
+  local's point of view on their own destination
+- *(click)* Here's the diagram from the start of the session again
+  — Destination Intelligence at the center. Twenty minutes ago it was a claim.
+  Now it's earned
 - Stop trying to be the loudest voice about your destination. Be the only source
   for the things only you know
 
@@ -491,7 +521,7 @@ numbers — was right, so the space it held is still there.
 > the first list item: accessibility ranked #1 for 11 of 21 DMOs, and the model can
 > only weigh accessibility it can find stated somewhere.
 
-### S31 · Write answers, not ads · 26:50–27:50
+### S32 · Write answers, not ads · 27:10–28:10
 - What actually earns citations on a DMO site? Write answers, not ads
 - Editorial, itineraries, things-to-do, plan-your-trip: 60% of everything a DMO
   site earns
@@ -505,7 +535,7 @@ numbers — was right, so the space it held is still there.
   format a model wants
 - Both of those cost almost nothing to build. Cheapest wins in this whole deck
 
-### S32 · Trust, taste & structure · 27:50–28:45
+### S33 · Trust, taste & structure · 28:10–29:05 · ⏎ 1 click
 - Last piece: what gives you the right to be the answer?
 - Trust signals the machine can check: schema, named entities, dates, facts that
   can be verified — and the same facts everywhere it looks
@@ -524,7 +554,7 @@ numbers — was right, so the space it held is still there.
 > options instead of three rungs. "Taste without authority is invisible" came off
 > the slide; it is still the right thing to say out loud after the taste box.
 
-### S33 · Close · 28:45–29:45
+### S34 · Close · 29:05–30:05
 - Five numbers to walk out with — read them, slowly: 10.6 searches behind every
   question · 1,115 hunts for "official site" · 1.4 to 29 percent · 43.5% checking
   your rivals · 36.3% never reading the live web
@@ -534,7 +564,7 @@ numbers — was right, so the space it held is still there.
   machines — is the destination that gets to be the answer
 - That's Destination Intelligence. That's the work
 
-### S34 · Q&A · 29:45–45:00
+### S35 · Q&A · 30:05–45:00
 Contact on screen: **dkenworthy@mmgy.com**, with the LinkedIn QR on a white card
 to the right — a code needs dark modules on a light ground, so it keeps its own
 card whatever the slide sits on.
@@ -557,8 +587,8 @@ the URL hash — never presented in sequence.
 
 | Slide | What | Reach for it when |
 |---|---|---|
-| S35 | Salesperson → Investigator, full multiplier table | Someone asks for the numbers behind the two personas |
-| S36+ | Layout appendix — one slide per template, placeholder copy | You want to show the system itself, or need a shape mid-conversation |
+| S36 | Salesperson → Investigator, full multiplier table | Someone asks for the numbers behind the two personas |
+| S37+ | Layout appendix — one slide per template, placeholder copy | You want to show the system itself, or need a shape mid-conversation |
 
 ---
 
@@ -574,7 +604,7 @@ only slide in the talk that uses outside data.
 
 ## Open items before this ships
 
-- **Scan-test the S34 QR** on a phone. The code is untouched, but it was cut
+- **Scan-test the S35 QR** on a phone. The code is untouched, but it was cut
   out of a share-card screenshot and nobody has pointed a camera at it yet.
 - **The sources slide** — see the Sources section above.
 - **Visit Denver** — confirm with Michael that it can be named on the S19 zero line.
