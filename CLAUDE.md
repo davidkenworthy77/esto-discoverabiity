@@ -158,7 +158,8 @@ Tracked in full at the bottom of `SPEAKER-NOTES.md`. The short version:
   is preserved verbatim in `SOURCES` at the top of `content.tsx`, in deck order,
   ready to build one end slide from.
 - **Visit Denver** on S19 — confirm it can be named on the zero line.
-- **Model cutoffs** on S10 — verified Aug 2026, re-check the week of the show.
+- **Model cutoffs** on S10 — David's figures, current Aug 2026. Re-check the
+  week of the show; the table dates faster than anything else in the deck.
 - **Licensed fonts.** Gotham and Citrus Gothic Solid are stand-ins right now
   (Montserrat and Gabarito). See the `@font-face` block in `src/index.css`.
 - **Real photography.** David's headshot (S02) and the LinkedIn QR (S34) are

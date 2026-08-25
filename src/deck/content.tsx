@@ -569,13 +569,19 @@ export const deck: Deck = {
           {
             kind: 'table',
             size: 'sm',
+            // Months are abbreviated to match the deck's other date columns and
+            // to keep the cutoff column from wrapping; the days are David's and
+            // are kept exactly. Ordered by vendor, not by date, so the pair of
+            // GPT rows reads as one family. GPT-5.5 is highlighted because it
+            // is the furthest back — the row that carries "what has changed in
+            // your destination since then?".
             columns: ['Frozen worldview examples', 'Knowledge cutoff'],
             numeric: [1],
             rows: [
-              { cells: ['Microsoft Copilot (GPT-4o)', 'Oct 2023'], highlight: true },
-              { cells: ['Claude Sonnet 4.6', 'May 2025'] },
-              { cells: ['GPT-5.5', 'Dec 2025'] },
-              { cells: ['Gemini 3.x / Perplexity', 'live retrieval'] },
+              { cells: ['GPT-5.6 (Sol, Terra, Luna)', 'Feb 16, 2026'] },
+              { cells: ['GPT-5.5', 'Dec 1, 2025'], highlight: true },
+              { cells: ['Claude Sonnet 5', 'Jan 31, 2026'] },
+              { cells: ['Claude Fable 5 / Opus 4.8', 'Jan 2026'] },
             ],
           },
         ],

@@ -186,8 +186,9 @@ numbers — was right, so the space it held is still there.
 - Claude and Gemini lean on memory unless the question forces freshness
 - Land it: for most brand-perception prompts, the answer was baked in at training
   time. The window to influence it is between knowledge cutoffs, not between crawls
-- Copilot is still answering from an October 2023 worldview. Think about what's
-  changed in your destination since October 2023
+- Point at the cutoff table: even the newest of these stopped learning in
+  February. GPT-5.5 stopped in December 2025. Think about what has changed in
+  your destination since then — and none of it is in there
 
 > **Why it's built this way:** the old "two of five answers" line was an average
 > standing in for a spread that runs from never to always — and the spread is
@@ -197,7 +198,10 @@ numbers — was right, so the space it held is still there.
 > prompts, ~18% of conversations, 34.5% of queries) because every vendor
 > measures a different unit. Don't let it harden into one number on stage.
 >
-> **Open item:** cutoffs verified Aug 2026 — re-check the week of the show.
+> **Open item:** cutoffs are David's own figures, current as of Aug 2026 —
+> re-check the week of the show. The Copilot / GPT-4o row (Oct 2023) that used to
+> carry this beat is gone; nothing on the table is more than nine months old now,
+> so the line has to do the work the old date did.
 
 ### S11 · Query fan-out, explained · 8:15–9:15 · ⏎ 6 clicks
 - This behavior has a name: query fan-out. The model does not search the phrase
