@@ -718,11 +718,12 @@ export default function Kit() {
         <Specimen
           name="Statement slide"
           code="<StatementSlide />"
-          note="One idea at the size of the room. Flat colour by default; pass a photo for the full-bleed treatment."
+          note="One idea at the size of the room. Flat colour by default; pass a photo for the full-bleed treatment. An optional eyebrow sets the statement up without competing with it — it leads by a beat so the room reads the setup first."
           surfaces={['capitol', 'coral', 'navy', 'sky']}
         >
           {s => (
             <StatementSlide
+              eyebrow="The elephant in the room"
               title={
                 <>
                   The room already <Hl surface={s}>knows</Hl> the problem

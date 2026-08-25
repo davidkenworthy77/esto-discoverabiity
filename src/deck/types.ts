@@ -53,7 +53,15 @@ export type DeckSlide = Base &
     | { kind: 'title'; title: ReactNode; subtitle?: ReactNode; meta?: string[]; photo?: string }
     | { kind: 'section'; index: number; title: ReactNode; subtitle?: ReactNode; photo?: string }
     | { kind: 'agenda'; eyebrow?: string; title?: ReactNode; items: ContentsItem[] }
-    | { kind: 'statement'; title: ReactNode; subline?: ReactNode; photo?: string; curve?: boolean }
+    | {
+        kind: 'statement'
+        title: ReactNode
+        /** A small line above the statement. The statement is still the slide. */
+        eyebrow?: string
+        subline?: ReactNode
+        photo?: string
+        curve?: boolean
+      }
     | { kind: 'heading'; eyebrow?: string; title: ReactNode; subline?: ReactNode }
     | { kind: 'stats'; eyebrow?: string; title?: ReactNode; stats: Stat[]; footnote?: string }
     | { kind: 'cards'; eyebrow?: string; title?: ReactNode; cards: FeatureCard[]; columns?: 2 | 3 | 4 }

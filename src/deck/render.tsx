@@ -199,6 +199,7 @@ export function renderSlide(slide: DeckSlide, n: number, section?: string): Reac
       return (
         <StatementSlide
           title={slide.title}
+          eyebrow={slide.eyebrow}
           subline={slide.subline}
           photo={slide.photo}
           curve={slide.curve}

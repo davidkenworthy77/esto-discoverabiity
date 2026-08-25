@@ -1470,7 +1470,28 @@ export const deck: Deck = {
       kind: 'statement',
       section: 'Destination visibility',
       surface: 'navy',
-      title: 'Personalization.',
+      eyebrow: 'The elephant in the room',
+      // The elephant is anchored to the final N rather than positioned on the
+      // canvas: the headline face is still a stand-in (Gabarito for Citrus
+      // Gothic Solid), so any fixed left/top would drift the moment the
+      // licensed font lands. Wrapping the letter in its own relative box means
+      // the emoji tracks the glyph whatever the metrics turn out to be.
+      // Sized in `em` for the same reason — it scales with the headline.
+      title: (
+        <>
+          Personalizatio
+          <span className="relative inline-block">
+            n
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-[0.72em] left-1/2 block -translate-x-1/2 rotate-[-16deg] text-[0.5em] leading-none"
+            >
+              🐘
+            </span>
+          </span>
+          .
+        </>
+      ),
     },
 
     /* ══ PART 3 · HOW WE WIN ════════════════════════════════════════════ */

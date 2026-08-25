@@ -448,7 +448,8 @@ numbers — was right, so the space it held is still there.
 ## Part 3 · How we win
 
 ### S28 · The elephant in the room · 24:30–24:50 · **NEW**
-- One word on the screen. Let it sit before you say anything
+- One word, an eyebrow and an elephant sitting on the N. Let it land before you
+  say anything — the joke does the setup for you
 - "There's an elephant in the room, and we haven't talked about it yet"
 - Everything so far has been about being *found* — visibility, perception,
   citations. None of it survives contact with the fact that every answer is
@@ -458,10 +459,11 @@ numbers — was right, so the space it held is still there.
 - Don't resolve it here. This is the question Part 3 spends ten minutes answering:
   own the center, and personalization has to draw from you
 
-> **Why it's built this way:** one word, no eyebrow, no subline — David's call,
-> and a one-word statement only works if it is genuinely the only thing on the
-> slide. The phrase "the elephant in the room" is his to say, not the slide's to
-> print.
+> **Why it's built this way:** an eyebrow, one word, no subline. The elephant is
+> anchored to the final N rather than placed on the canvas — the headline face is
+> still a stand-in, so a fixed position would drift the moment the licensed font
+> lands. It is the deck's only full-colour graphic and its only emoji: a
+> deliberate one-off for the one slide that is a joke.
 >
 > Navy because S27 is the deck's brightest slide and S29 is the capitol divider:
 > dropping to the darkest surface between them is the full stop the beat needs,

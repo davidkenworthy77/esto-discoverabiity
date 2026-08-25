@@ -153,6 +153,8 @@ export function AgendaSlide({
 
 interface StatementSlideProps {
   title: ReactNode
+  /** A small line above the statement, on the accent. */
+  eyebrow?: string
   subline?: ReactNode
   /** Flat colour by default; pass a photo for the full-bleed treatment. */
   photo?: string
@@ -166,6 +168,7 @@ interface StatementSlideProps {
 /** One idea, the size of the room. The deck's full stop. */
 export function StatementSlide({
   title,
+  eyebrow,
   subline,
   photo,
   surface = 'capitol',
@@ -183,6 +186,13 @@ export function StatementSlide({
   return (
     <Slide surface={surface} number={number} section={section}>
       <div className="flex h-full flex-col justify-center">
+        {/* The eyebrow leads by a beat so the room reads the setup before the
+            statement lands, rather than both arriving at once. */}
+        {eyebrow && (
+          <Eyebrow surface={surface} className="mb-8">
+            {eyebrow}
+          </Eyebrow>
+        )}
         <Headline surface={surface} size="xl" className="max-w-[1240px]">
           {title}
         </Headline>
