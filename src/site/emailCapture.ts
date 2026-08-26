@@ -18,7 +18,8 @@
  * what it is — the worst anyone can do is append junk rows to a Sheet — but do
  * not reuse this endpoint for anything that matters.
  */
-export const CAPTURE_ENDPOINT = ''
+export const CAPTURE_ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbx8bh7yeE0xtbK_BkppRhIxj2BWjQ9ZpUudio71n04dpsUcc000RBI6Y1Uqo5lwcyhM/exec'
 
 /** Remembers that this browser has already given an address. */
 const STORAGE_KEY = 'esto-download-email'
