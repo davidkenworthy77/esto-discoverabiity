@@ -85,6 +85,15 @@ npm run build      # tsc -b && vite build — must pass before anything ships
   side they read as one colour printed badly rather than two brands. On the deck
   the agency mark is drawn monochrome in the slide's ink and captioned "Research
   by" — a credit, not a second logo. On the website it is the real thing.
+- **Contrast is measured, not eyeballed — and the site is stricter than the
+  deck.** A projected slide only needs 3:1 for 18pt+ text; a website needs 4.5:1
+  for anything under 24px, which is every caption, eyebrow and button label. Two
+  consequences are baked in. `tone().faint` was raised from /55 to /70, which
+  clears AA everywhere and barely shows on the deck. And `mmgy.ink` (#D62B08)
+  exists because white on true MMGY orange is 3.83:1 in both directions — the
+  logo keeps the real orange, every button fill and every line of orange text
+  uses the darker one. An audit script lives in the session notes; re-run it
+  after any colour change, and composite the alpha or the numbers lie.
 - **The site is two columns by default, not one.** A long run of single-column
   prose with a figure dropped in every so often reads as a transcript, and the
   argument stops being visible in the layout. `Split` is the page's workhorse —

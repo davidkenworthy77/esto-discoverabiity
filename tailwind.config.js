@@ -52,7 +52,21 @@ export default {
          * coral (#E64A34) and Liberty Red (#C02A22) it reads as a third red
          * that does not match either.
          */
-        mmgy: '#F8340D',
+        mmgy: {
+          /* The real mark. Logo only. */
+          DEFAULT: '#F8340D',
+          /**
+           * The same orange, darkened for anything carrying small text.
+           *
+           * White on #F8340D is 3.83:1 and orange-on-white is the same — both
+           * under the 4.5:1 WCAG AA floor for text below 24px, which is every
+           * button label, every eyebrow and the active nav item on this site.
+           * #D62B08 reaches 4.99:1 in both directions and is the same colour to
+           * look at. The logo keeps the true brand value; only functional text
+           * and button fills use this.
+           */
+          ink: '#D62B08',
+        },
       },
       borderRadius: {
         /* Primary CTA pill — brand guide, p.13 ("Rounded Corners: 35px"). */

@@ -47,6 +47,14 @@ export interface Tone {
   /** Body copy. */
   subtext: string
   /** Captions, footnotes, numbering. */
+  /**
+   * Secondary annotation — captions, sub-labels, source lines.
+   *
+   * Was /55 on light and /60 on coral. Both were fine on a projected slide,
+   * where 18pt+ text only needs 3:1, and both failed on the website, where the
+   * same tokens carry 12–14px captions that need 4.5:1. Raised to /70, which
+   * clears AA on every surface and is barely a visible change on the deck.
+   */
   faint: string
   /** The emphasis colour that is legal on this surface — headline highlights,
    *  eyebrows, big numbers, rules. Never pick an accent by eye; use this. */
@@ -89,7 +97,7 @@ const WHITE: Tone = {
   bg: 'bg-esto-white',
   text: 'text-esto-navy',
   subtext: 'text-esto-navy/80',
-  faint: 'text-esto-navy/55',
+  faint: 'text-esto-navy/70',
   // Coral is illegible on white (brand guide p.6) — Liberty Red instead.
   accent: 'text-esto-red',
   accentBg: 'bg-esto-red',
@@ -146,7 +154,7 @@ const CAPITOL: Tone = {
   bg: 'bg-esto-capitol',
   text: 'text-esto-white',
   subtext: 'text-esto-white/85',
-  faint: 'text-esto-white/60',
+  faint: 'text-esto-white/70',
   // Capitol Blue with Liberty Red is the named pairing, but red-on-blue is a
   // weak read at text size — Sky Blue carries emphasis, red stays for fills.
   accent: 'text-esto-sky',

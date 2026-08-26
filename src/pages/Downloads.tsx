@@ -22,7 +22,7 @@ export default function Downloads() {
       <div className="bg-esto-navy px-5 py-24 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-[820px]">
           <Rise>
-            <p className="font-gotham mb-6 text-[12px] font-black uppercase tracking-[0.18em] text-esto-white/45">
+            <p className="font-gotham mb-6 text-[12px] font-black uppercase tracking-[0.18em] text-esto-white/70">
               The raw research
             </p>
           </Rise>
@@ -44,7 +44,7 @@ export default function Downloads() {
               <a
                 href={DATA_FILE}
                 download
-                className="font-gotham rounded-esto bg-mmgy px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+                className="font-gotham rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
               >
                 Download the .md file
               </a>
@@ -95,7 +95,7 @@ export default function Downloads() {
                   key={q}
                   className="font-gotham flex gap-4 border-b border-esto-navy/12 py-4 text-[16px] leading-[1.55] text-esto-navy/80"
                 >
-                  <span className="font-citrus shrink-0 text-[17px] leading-[1.35] text-mmgy">
+                  <span className="font-citrus shrink-0 text-[17px] leading-[1.35] text-mmgy-ink">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span>“{q}”</span>
@@ -124,14 +124,14 @@ export default function Downloads() {
                 <MmgyLogo variant="brand" width={44} title="" />
                 <div>
                   <p className="font-gotham text-[16px] font-bold leading-tight text-esto-navy">David Kenworthy</p>
-                  <p className="font-gotham mt-1 text-[14px] leading-tight text-esto-navy/60">
+                  <p className="font-gotham mt-1 text-[14px] leading-tight text-esto-navy/75">
                     VP, Product &amp; Innovation, MMGY
                   </p>
                 </div>
               </div>
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=Beyond%20Search%20%E2%80%94%20a%20question%20about%20the%20data`}
-                className="font-gotham shrink-0 rounded-esto bg-mmgy px-7 py-3.5 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+                className="font-gotham shrink-0 rounded-esto bg-mmgy-ink px-7 py-3.5 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
               >
                 {CONTACT_EMAIL}
               </a>

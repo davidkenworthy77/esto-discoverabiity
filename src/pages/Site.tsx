@@ -101,21 +101,34 @@ export default function Site() {
           </Figure>
         </Wide>
 
-        {/* The talk's opening picture, and the page was flat without it. Every
-            surface points IN at the traveler: attention scattered, none of it
-            under your control. It reverses in the next Split, which is the
-            whole argument. */}
-        <Split
-          flip
-          figure={
-            <div className="overflow-x-auto rounded-sm bg-esto-navy p-6 sm:p-8">
+        {/* Both radials get the full column rather than half of a Split.
+            They were 520px wide inside a ~500px cell, so they were clipped and
+            the reader had to scroll a box sideways to see the diagram the
+            argument turns on. A picture that needs to be seen whole should not
+            be competing with a paragraph for width — the words go underneath. */}
+        <Wide>
+          <Rise>
+            <h3 className="font-citrus mt-16 text-[26px] uppercase leading-[1.15] text-esto-navy sm:text-[32px]">
+              Discovery scattered. Data commoditized.
+            </h3>
+            <p className="font-gotham mt-5 max-w-[720px] text-[17px] leading-[1.7] text-esto-navy/85">
+              The traveler now sits at the centre of a dozen surfaces, and your website is one of them — sampled
+              alongside social, creators, maps, search and, increasingly, an assistant that speaks for all of them.
+            </p>
+          </Rise>
+
+          <Figure
+            scroll
+            caption="Every surface pointing in at the traveler. Attention scattered, and almost none of it yours."
+          >
+            <div className="flex min-w-[680px] justify-center rounded-sm bg-esto-navy px-6 py-10 sm:px-10">
               <Radial
                 surface="navy"
                 arrows="in"
                 pulse
-                width={520}
-                height={360}
-                coreSize={130}
+                width={780}
+                height={430}
+                coreSize={168}
                 center={{ label: 'Traveler' }}
                 nodes={[
                   { label: 'AI assistants', emphasis: true },
@@ -126,41 +139,42 @@ export default function Site() {
                   { label: 'Search' },
                 ]}
               />
-              <ColCaption>
-                Every surface pointing in at the traveler. Attention scattered, and almost none of it yours.
-              </ColCaption>
             </div>
-          }
-        >
-          <ColHead>Discovery scattered. Data commoditized.</ColHead>
-          <ColP>
-            The traveler now sits at the centre of a dozen surfaces, and your website is one of them — sampled
-            alongside social, creators, maps, search and, increasingly, an assistant that speaks for all of them.
-          </ColP>
-          <div className="mt-8">
-            <StatTiles
-              surface="white"
-              direction="column"
-              tiles={[
-                { value: '40%', label: 'of travelers globally already plan trips with AI tools' },
-                { value: '#1', label: 'travel & hospitality is the top industry category for ChatGPT queries' },
-                { value: '+2,215%', label: 'growth in AI referral traffic to travel sites, Oct 2024 – May 2026' },
-              ]}
-            />
-          </div>
-          <ColCaption>Industry context — the only external figures in this research.</ColCaption>
-        </Split>
+          </Figure>
 
-        {/* And the same diagram reversed. Two pictures, one argument. */}
-        <Split
-          figure={
-            <div className="overflow-x-auto rounded-sm bg-esto-capitol p-6 sm:p-8">
+          <Rise>
+            <div className="mt-10">
+              <StatTiles
+                surface="white"
+                tiles={[
+                  { value: '40%', wordy: true, label: 'of travelers globally already plan trips with AI tools' },
+                  { value: '#1', wordy: true, label: 'travel & hospitality is the top industry category for ChatGPT queries' },
+                  { value: '+2,215%', wordy: true, label: 'growth in AI referral traffic to travel sites, Oct 2024 – May 2026' },
+                ]}
+              />
+              <ColCaption>Industry context — the only external figures in this research.</ColCaption>
+            </div>
+          </Rise>
+
+          <Rise>
+            <h3 className="font-citrus mt-20 text-[26px] uppercase leading-[1.15] text-esto-navy sm:text-[32px]">
+              The website stops being the destination. It becomes the source.
+            </h3>
+            <p className="font-gotham mt-5 max-w-[720px] text-[17px] leading-[1.7] text-esto-navy/85">
+              The old picture put your website at the end of a journey: the traveler discovers you somewhere, and
+              eventually arrives. The new one reverses the arrows. You are no longer one of the surfaces being
+              sampled — you are the thing every other surface draws from.
+            </p>
+          </Rise>
+
+          <Figure scroll caption="The same picture, arrows reversed. You are the source they all draw from.">
+            <div className="flex min-w-[680px] justify-center rounded-sm bg-esto-capitol px-6 py-10 sm:px-10">
               <Radial
                 surface="capitol"
                 arrows="out"
-                width={520}
-                height={360}
-                coreSize={140}
+                width={780}
+                height={430}
+                coreSize={176}
                 center={{ label: 'Destination intelligence', sub: 'the website, rebuilt as a system of record' }}
                 nodes={[
                   { label: 'Search engines' },
@@ -171,23 +185,18 @@ export default function Site() {
                   { label: 'LLMs / AI answers' },
                 ]}
               />
-              <ColCaption>The same picture, arrows reversed. You are the source they all draw from.</ColCaption>
             </div>
-          }
-        >
-          <ColHead>The website stops being the destination. It becomes the source.</ColHead>
-          <ColP>
-            The old picture put your website at the end of a journey: the traveler discovers you somewhere, and
-            eventually arrives. The new one reverses the arrows. You are no longer one of the surfaces being
-            sampled — you are the thing every other surface draws from.
-          </ColP>
-          <div className="mt-8">
-            <Callout surface="white" variant="invert">
-              We stop competing for the click and start supplying the answer. Authority is reclaimed by becoming
-              the trusted source of truth for the destination — for humans and for machines.
-            </Callout>
-          </div>
-        </Split>
+          </Figure>
+
+          <Rise>
+            <div className="mt-10">
+              <Callout surface="white" variant="invert" size="lg">
+                We stop competing for the click and start supplying the answer. Authority is reclaimed by becoming
+                the trusted source of truth for the destination — for humans and for machines.
+              </Callout>
+            </div>
+          </Rise>
+        </Wide>
 
         <Prose>
           <P>
@@ -884,7 +893,7 @@ export default function Site() {
       <Section id="sources">
         <Prose>
           <Rise>
-            <p className="font-gotham mb-5 text-[13px] font-black uppercase tracking-[0.18em] text-mmgy">
+            <p className="font-gotham mb-5 text-[13px] font-black uppercase tracking-[0.18em] text-mmgy-ink">
               Method &amp; sources
             </p>
             <h2 className="font-citrus text-[32px] uppercase leading-[1.1] text-esto-navy sm:text-[42px]">
@@ -902,7 +911,7 @@ export default function Site() {
             conversation-level or query-level — which is why the ChatGPT figure is quoted as a range.
           </P>
           <Rise>
-            <div className="mt-10 rounded-sm border-l-[5px] border-mmgy bg-esto-mist px-7 py-7">
+            <div className="mt-10 rounded-sm border-l-[5px] border-mmgy-ink bg-esto-mist px-7 py-7">
               <p className="font-citrus text-[22px] uppercase leading-[1.15] text-esto-navy">
                 The future isn't reading this. It's being able to question it.
               </p>
@@ -914,7 +923,7 @@ export default function Site() {
                 <a
                   href={DATA_FILE}
                   download
-                  className="font-gotham rounded-esto bg-mmgy px-6 py-3 text-[12px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+                  className="font-gotham rounded-esto bg-mmgy-ink px-6 py-3 text-[12px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
                 >
                   Download the .md file
                 </a>
@@ -935,7 +944,7 @@ export default function Site() {
                   key={line}
                   className="font-gotham flex gap-4 border-b border-esto-navy/15 py-3.5 text-[14px] leading-[1.55] text-esto-navy/70"
                 >
-                  <span className="font-citrus shrink-0 text-[15px] leading-[1.4] text-mmgy">
+                  <span className="font-citrus shrink-0 text-[15px] leading-[1.4] text-mmgy-ink">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span>{line}</span>
@@ -967,11 +976,15 @@ function Hero() {
       <div className="mx-auto max-w-[1080px]">
         <Rise>
           <div className="mb-12">
-            <p className="font-gotham mb-5 text-[11px] font-black uppercase tracking-[0.2em] text-esto-white/45">
+            <p className="font-gotham mb-5 text-[11px] font-black uppercase tracking-[0.2em] text-esto-white/70">
               Presented at ESTO 2026
             </p>
             <div className="flex flex-wrap items-center gap-6">
-              <MmgyLogo variant="brand" width={48} title="MMGY" />
+              {/* 66px wide is 63px tall, against the ESTO lockup's 69. Matched
+                  optically rather than exactly: the MMGY mark is a solid tile and
+                  the ESTO lockup is line art with air in it, so equal bounding
+                  boxes would leave the tile looking the larger of the two. */}
+              <MmgyLogo variant="brand" width={66} title="MMGY" />
               <span className="h-9 w-px bg-esto-white/25" />
               <EstoLogo variant="white" width={128} bare />
             </div>
@@ -1005,7 +1018,7 @@ function Hero() {
             <p className="text-esto-white/85">
               Good luck out there — and here's to being found.
             </p>
-            <p className="text-esto-white/55">David Kenworthy · VP, Product &amp; Innovation, MMGY</p>
+            <p className="text-esto-white/75">David Kenworthy · VP, Product &amp; Innovation, MMGY</p>
           </div>
         </Rise>
 
@@ -1013,7 +1026,7 @@ function Hero() {
           <div className="mt-12 flex flex-wrap items-center gap-4">
             <a
               href="/deck"
-              className="font-gotham rounded-esto bg-mmgy px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+              className="font-gotham rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
             >
               View the slides
             </a>

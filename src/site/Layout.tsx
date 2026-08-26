@@ -4,6 +4,7 @@ import { EASE } from '../components/kit/motion'
 import { EstoLogo } from '../components/kit/Brand'
 import { MmgyLogo } from '../components/kit/MmgyLogo'
 import { Photo } from '../components/kit/Media'
+import { tone, useSurface, type Surface } from '../components/kit/theme'
 
 /* ══════════════════════════════════════════════════════════════════════════
    THE SITE — chrome and primitives for the written version of the talk.
@@ -84,7 +85,7 @@ export function SiteHeader() {
               key={s.id}
               href={`#${s.id}`}
               className={`font-gotham whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.12em] transition-colors ${
-                active === s.id ? 'text-mmgy' : 'text-esto-navy/60 hover:text-esto-navy'
+                active === s.id ? 'text-mmgy-ink' : 'text-esto-navy/75 hover:text-esto-navy'
               }`}
             >
               {s.label}
@@ -95,13 +96,13 @@ export function SiteHeader() {
         <div className="ml-auto flex shrink-0 items-center gap-3 sm:gap-5">
           <a
             href="/downloads"
-            className="font-gotham hidden whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.12em] text-esto-navy/60 transition-colors hover:text-esto-navy xl:block"
+            className="font-gotham hidden whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.12em] text-esto-navy/75 transition-colors hover:text-esto-navy xl:block"
           >
             Download
           </a>
           <a
             href="/deck"
-            className="font-gotham hidden whitespace-nowrap rounded-esto bg-mmgy px-5 py-2.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:block"
+            className="font-gotham hidden whitespace-nowrap rounded-esto bg-mmgy-ink px-5 py-2.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:block"
           >
             View the slides
           </a>
@@ -147,7 +148,7 @@ export function SiteHeader() {
                 href={`#${s.id}`}
                 onClick={() => setOpen(false)}
                 className={`font-gotham block border-b border-esto-navy/10 py-4 text-[16px] font-bold uppercase tracking-[0.1em] transition-colors ${
-                  active === s.id ? 'text-mmgy' : 'text-esto-navy hover:text-mmgy'
+                  active === s.id ? 'text-mmgy-ink' : 'text-esto-navy hover:text-mmgy'
                 }`}
               >
                 {s.label}
@@ -156,7 +157,7 @@ export function SiteHeader() {
             <div className="mt-7 flex flex-col gap-3">
               <a
                 href="/deck"
-                className="font-gotham rounded-esto bg-mmgy px-6 py-3.5 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white"
+                className="font-gotham rounded-esto bg-mmgy-ink px-6 py-3.5 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white"
               >
                 View the slides
               </a>
@@ -168,7 +169,7 @@ export function SiteHeader() {
               </a>
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=Beyond%20Search%20%E2%80%94%20ESTO%202026`}
-                className="font-gotham mt-1 text-center text-[14px] font-bold text-esto-navy/60"
+                className="font-gotham mt-1 text-center text-[14px] font-bold text-esto-navy/75"
               >
                 {CONTACT_EMAIL}
               </a>
@@ -250,7 +251,7 @@ export function PartOpener({ kicker, title, lede }: { kicker: string; title: str
   return (
     <Prose className="mb-16">
       <Rise>
-        <p className="font-gotham mb-5 text-[13px] font-black uppercase tracking-[0.18em] text-mmgy">{kicker}</p>
+        <p className="font-gotham mb-5 text-[13px] font-black uppercase tracking-[0.18em] text-mmgy-ink">{kicker}</p>
         <h2 className="font-citrus text-[40px] uppercase leading-[1.05] text-esto-navy sm:text-[56px]">{title}</h2>
         <p className="font-gotham mt-6 text-[19px] leading-[1.6] text-esto-navy/75">{lede}</p>
       </Rise>
@@ -303,9 +304,9 @@ export function Figure({
       <figure className="mt-10">
         <div className={scroll ? '-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0' : ''}>{children}</div>
         {(caption || source) && (
-          <figcaption className="font-gotham mt-4 text-[14px] leading-[1.5] text-esto-navy/55">
+          <figcaption className="font-gotham mt-4 text-[14px] leading-[1.5] text-esto-navy/75">
             {caption}
-            {source && <span className="mt-1 block text-[12px] text-esto-navy/40">{source}</span>}
+            {source && <span className="mt-1 block text-[12px] text-esto-navy/70">{source}</span>}
           </figcaption>
         )}
       </figure>
@@ -317,7 +318,7 @@ export function Figure({
 export function Pull({ value, label }: { value: string; label: ReactNode }) {
   return (
     <Rise>
-      <div className="mt-10 border-l-[5px] border-mmgy pl-6">
+      <div className="mt-10 border-l-[5px] border-mmgy-ink pl-6">
         <p className="font-citrus text-[52px] leading-none text-esto-navy sm:text-[64px]">{value}</p>
         <p className="font-gotham mt-3 text-[16px] leading-[1.5] text-esto-navy/70">{label}</p>
       </div>
@@ -354,7 +355,7 @@ export function SiteFooter() {
             </p>
             <a
               href="https://www.mmgy.com"
-              className="font-gotham mt-6 inline-block text-[14px] font-black uppercase tracking-[0.14em] text-mmgy transition-opacity hover:opacity-80"
+              className="font-gotham mt-6 inline-block text-[14px] font-black uppercase tracking-[0.14em] text-esto-sky transition-opacity hover:opacity-80"
             >
               mmgy.com →
             </a>
@@ -362,7 +363,7 @@ export function SiteFooter() {
 
           <div className="flex flex-col gap-8 sm:items-end">
             <div className="sm:text-right">
-              <p className="font-gotham text-[12px] font-black uppercase tracking-[0.18em] text-esto-white/45">
+              <p className="font-gotham text-[12px] font-black uppercase tracking-[0.18em] text-esto-white/70">
                 Presented at
               </p>
               <div className="mt-3 sm:flex sm:justify-end">
@@ -372,7 +373,7 @@ export function SiteFooter() {
             <div className="flex flex-col gap-3 sm:items-end">
               <a
                 href="/deck"
-                className="font-gotham rounded-esto bg-mmgy px-6 py-3 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+                className="font-gotham rounded-esto bg-mmgy-ink px-6 py-3 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
               >
                 View the slides
               </a>
@@ -385,7 +386,7 @@ export function SiteFooter() {
               </a>
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=Beyond%20Search%20%E2%80%94%20ESTO%202026`}
-                className="font-gotham mt-1 text-center text-[13px] font-bold text-esto-white/60 transition-colors hover:text-esto-white sm:text-right"
+                className="font-gotham mt-1 text-center text-[13px] font-bold text-esto-white/75 transition-colors hover:text-esto-white sm:text-right"
               >
                 {CONTACT_EMAIL}
               </a>
@@ -393,7 +394,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="font-gotham mt-16 border-t border-esto-white/15 pt-8 text-[13px] leading-[1.6] text-esto-white/40">
+        <p className="font-gotham mt-16 border-t border-esto-white/15 pt-8 text-[13px] leading-[1.6] text-esto-white/70">
           Beyond Search — Rethinking Destination Discoverability. David Kenworthy, Vice President, Product &amp;
           Innovation, MMGY. U.S. Travel's ESTO 2026, Philadelphia.
         </p>
@@ -450,9 +451,18 @@ export function ColP({ children }: { children: ReactNode }) {
   return <p className="font-gotham mt-5 text-[17px] leading-[1.7] text-esto-navy/85">{children}</p>
 }
 
-/** The caption that belongs under a figure inside a Split. */
-export function ColCaption({ children }: { children: ReactNode }) {
-  return <p className="font-gotham mt-4 text-[13px] leading-[1.5] text-esto-navy/50">{children}</p>
+/**
+ * The caption that belongs under a figure inside a Split.
+ *
+ * Takes a surface, and this is not optional politeness. The first version
+ * hard-coded `text-esto-navy/75`, which is fine on white and unreadable the
+ * moment the caption sits inside one of the navy or capitol diagram panels —
+ * navy at 50% on navy is very nearly no contrast at all. Ask `tone()`; never
+ * pick the ink by eye.
+ */
+export function ColCaption({ children, surface }: { children: ReactNode; surface?: Surface }) {
+  const t = tone(useSurface(surface))
+  return <p className={`font-gotham mt-4 text-[13px] leading-[1.5] ${t.faint}`}>{children}</p>
 }
 
 /* ── Arc ─────────────────────────────────────────────────────────────────── */
@@ -537,7 +547,7 @@ export function ContactCard({
           </div>
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=Beyond%20Search%20%E2%80%94%20ESTO%202026`}
-            className="font-gotham shrink-0 self-start rounded-esto bg-mmgy px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:self-auto"
+            className="font-gotham shrink-0 self-start rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:self-auto"
           >
             Email David
           </a>
@@ -552,7 +562,7 @@ export function ScrollCue({ href = '#overview', label = 'Read the research' }: {
   return (
     <a
       href={href}
-      className="group mt-16 inline-flex flex-col items-start gap-3 text-esto-white/55 transition-colors hover:text-esto-white"
+      className="group mt-16 inline-flex flex-col items-start gap-3 text-esto-white/75 transition-colors hover:text-esto-white"
     >
       <span className="font-gotham text-[11px] font-black uppercase tracking-[0.18em]">{label}</span>
       <motion.span
