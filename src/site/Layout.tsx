@@ -385,8 +385,7 @@ export function SiteFooter() {
                 View the slides
               </a>
               <a
-                href={DATA_FILE}
-                download
+                href="/downloads"
                 className="font-gotham rounded-esto border border-esto-white/30 px-6 py-3 text-center text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
               >
                 Download the .md file

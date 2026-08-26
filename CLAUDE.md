@@ -42,7 +42,8 @@ npm run build      # tsc -b && vite build — must pass before anything ships
 | `src/deck/archive.tsx` | The layout appendix. **Never delete.** Off the public deck; reachable at `/deck?templates=1`. |
 | `src/pages/Site.tsx` | **The website.** The talk, rewritten for reading. |
 | `src/site/Layout.tsx` | The site's chrome — header, nav, footer, `Split`, `ArcHero`, `ContactCard`. |
-| `src/pages/Downloads.tsx` | The download page. |
+| `src/pages/Downloads.tsx` | The download page and the email gate. |
+| `src/site/emailCapture.ts` | The gate's one config value. See `docs/email-capture-setup.md`. |
 | `public/beyond-search-data.md` | **The dataset.** Hand-written, not generated — keep it in step with `content.tsx` by hand. |
 | `src/components/kit/MmgyLogo.tsx` | The agency mark. Mono on the deck, brand orange on the site. |
 | `index.html` | Meta, OG tags and the `noscript` floor. |
@@ -99,6 +100,13 @@ npm run build      # tsc -b && vite build — must pass before anything ships
   argument stops being visible in the layout. `Split` is the page's workhorse —
   evidence one side, the reading of it on the other, alternating with `flip`.
   Reach for `Prose` only for the connective passages between them.
+- **The download gate is soft, and that is the decision.** The file stays at a
+  public URL because the research is about being machine-readable and a hard
+  gate would hide it from the exact crawlers the study is about. The form
+  captures the people happy to be captured; the download never depends on the
+  POST succeeding. `CAPTURE_ENDPOINT` empty means nothing is stored — it warns
+  loudly in the console rather than failing silently, because an empty Sheet
+  discovered weeks later is the worst version of this bug.
 - **The dataset is hand-written.** `public/beyond-search-data.md` is not
   generated from `content.tsx`, because JSX does not translate to good markdown
   and the file is written for a model to navigate — units, bases and provenance

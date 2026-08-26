@@ -19,7 +19,6 @@ import {
   ColHead,
   ColP,
   ContactCard,
-  DATA_FILE,
   Figure,
   H3,
   P,
@@ -921,8 +920,7 @@ export default function Site() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  href={DATA_FILE}
-                  download
+                  href="/downloads"
                   className="font-gotham rounded-esto bg-mmgy-ink px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
                 >
                   Download the .md file
@@ -1031,8 +1029,7 @@ function Hero() {
               View the slides
             </a>
             <a
-              href={DATA_FILE}
-              download
+              href="/downloads"
               className="font-gotham rounded-esto border border-esto-white/35 px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
             >
               Download the .md file

@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CONTACT_EMAIL, DATA_FILE, Prose, Rise, SiteFooter, SiteHeader } from '../site/Layout'
 import { MmgyLogo } from '../components/kit/MmgyLogo'
+import { capture, looksLikeEmail, remember, rememberedEmail } from '../site/emailCapture'
 
 /**
  * The download page.
@@ -40,23 +41,7 @@ export default function Downloads() {
             </p>
           </Rise>
           <Rise delay={0.15}>
-            <div className="mt-12 flex flex-wrap items-center gap-4">
-              <a
-                href={DATA_FILE}
-                download
-                className="font-gotham rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
-              >
-                Download the .md file
-              </a>
-              <a
-                href={DATA_FILE}
-                target="_blank"
-                rel="noreferrer"
-                className="font-gotham rounded-esto border border-esto-white/30 px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
-              >
-                Read it in the browser
-              </a>
-            </div>
+            <DownloadGate />
           </Rise>
         </div>
       </div>
@@ -141,6 +126,126 @@ export default function Downloads() {
       </div>
 
       <SiteFooter />
+    </div>
+  )
+}
+
+/* ── The gate ────────────────────────────────────────────────────────────── */
+
+/**
+ * Ask for an address, then hand over the file.
+ *
+ * Three rules, in order of importance.
+ *
+ * The download always happens. If the address is malformed we say so before
+ * sending, but once someone has typed something plausible the file is theirs —
+ * a network failure, an ad blocker or an unconfigured endpoint must never be
+ * the reason a person does not get what the page promised them.
+ *
+ * It only asks once per browser. Coming back for a second copy and being asked
+ * to re-identify yourself is the kind of small insult that makes a page feel
+ * like a lead form rather than a gift.
+ *
+ * And it is honest that it is soft. The file is at a public URL and always will
+ * be — the research is about being machine-readable, and a hard gate would put
+ * it beyond the reach of the very crawlers the study is about. This captures
+ * the people happy to be captured. See docs/email-capture-setup.md.
+ */
+function DownloadGate() {
+  const [email, setEmail] = useState('')
+  const [error, setError] = useState('')
+  const [done, setDone] = useState(() => rememberedEmail() !== null)
+  const linkRef = useRef<HTMLAnchorElement>(null)
+
+  function start() {
+    // A real anchor click, not `window.location = file`. Navigating the tab to
+    // a text/markdown URL makes some browsers render it instead of saving it,
+    // which is not what the button says it does.
+    linkRef.current?.click()
+  }
+
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    const value = email.trim()
+    if (!looksLikeEmail(value)) {
+      setError('That does not look like an email address.')
+      return
+    }
+    setError('')
+    remember(value)
+    void capture(value, 'downloads-page')
+    setDone(true)
+    start()
+  }
+
+  return (
+    <div className="mt-12">
+      {/* The actual download, driven programmatically. Kept in the DOM rather
+          than created on the fly so the URL is visible to anything reading the
+          page — including, appropriately enough, a crawler. */}
+      <a ref={linkRef} href={DATA_FILE} download className="sr-only" tabIndex={-1} aria-hidden="true">
+        beyond-search-data.md
+      </a>
+
+      {done ? (
+        <div className="flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={start}
+            className="font-gotham rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+          >
+            Download the .md file
+          </button>
+          <a
+            href={DATA_FILE}
+            target="_blank"
+            rel="noreferrer"
+            className="font-gotham rounded-esto border border-esto-white/30 px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
+          >
+            Read it in the browser
+          </a>
+        </div>
+      ) : (
+        <form onSubmit={onSubmit} noValidate className="max-w-[560px]">
+          <label
+            htmlFor="download-email"
+            className="font-gotham block text-[13px] font-bold uppercase tracking-[0.14em] text-esto-white/70"
+          >
+            Your email, and the file is yours
+          </label>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+            <input
+              id="download-email"
+              type="email"
+              value={email}
+              onChange={e => {
+                setEmail(e.target.value)
+                if (error) setError('')
+              }}
+              placeholder="you@destination.com"
+              autoComplete="email"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'download-email-error' : 'download-email-note'}
+              className="font-gotham min-w-0 flex-1 rounded-esto border border-esto-white/30 bg-esto-white/10 px-6 py-3.5 text-[16px] text-esto-white placeholder:text-esto-white/65 focus:border-esto-sky focus:outline-none focus:ring-2 focus:ring-esto-sky/50"
+            />
+            <button
+              type="submit"
+              className="font-gotham shrink-0 rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+            >
+              Get the file
+            </button>
+          </div>
+          {error ? (
+            <p id="download-email-error" role="alert" className="font-gotham mt-3 text-[14px] text-esto-white">
+              {error}
+            </p>
+          ) : (
+            <p id="download-email-note" className="font-gotham mt-3 text-[13px] leading-[1.5] text-esto-white/70">
+              Only ever used to follow up about this research. No list, no newsletter, nobody else gets it.
+            </p>
+          )}
+        </form>
+      )}
     </div>
   )
 }
