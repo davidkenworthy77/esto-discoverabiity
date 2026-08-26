@@ -300,6 +300,26 @@ interface StageBarProps {
 function StageBar({ index, total, mode, step, builds, still, onPrev, onNext, onMode }: StageBarProps) {
   return (
     <div className="print-hide fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-esto bg-esto-navy/90 px-3 py-2 text-esto-white backdrop-blur">
+      {/* The way out.
+          The stage fills the viewport and swallows the browser chrome, so
+          without this the deck is a room with no door — the only way back to
+          the research was editing the URL. A plain <a> rather than a router
+          link on purpose: it drops the `#12` the presenter left behind and
+          tears the stage's key handlers down with the document, which is what
+          "leave" should mean. Safe from click-to-advance because the stage's
+          own handler already ignores anything inside an <a>. */}
+      <a
+        href="/"
+        className="group flex items-center gap-2 rounded-esto px-3 py-1 font-gotham font-black text-[11px] uppercase tracking-[0.16em] text-esto-white/70 transition-colors hover:text-esto-sky"
+        title="Back to the written research"
+      >
+        <span aria-hidden="true" className="text-[13px] leading-none">
+          ←
+        </span>
+        <span className="hidden sm:inline">Research</span>
+      </a>
+      <span className="mx-2 h-4 w-px bg-esto-white/20" />
+
       {mode === 'present' && (
         <button
           type="button"
