@@ -6,13 +6,34 @@ import {
   ModelRates,
   PlainList,
   Pipeline,
+  Radial,
   Rings,
   StatTiles,
 } from '../components/kit'
 import { MmgyLogo } from '../components/kit/MmgyLogo'
 import { EstoLogo } from '../components/kit/Brand'
 import { SOURCES } from '../deck/content'
-import { Figure, H3, P, PartOpener, Prose, Pull, Rise, Section, SiteFooter, SiteHeader, Wide } from '../site/Layout'
+import {
+  ArcHero,
+  ColCaption,
+  ColHead,
+  ColP,
+  ContactCard,
+  DATA_FILE,
+  Figure,
+  H3,
+  P,
+  PartOpener,
+  Prose,
+  Pull,
+  Rise,
+  ScrollCue,
+  Section,
+  SiteFooter,
+  SiteHeader,
+  Split,
+  Wide,
+} from '../site/Layout'
 
 /**
  * BEYOND SEARCH — the written version.
@@ -80,19 +101,95 @@ export default function Site() {
           </Figure>
         </Wide>
 
-        <Prose>
-          <H3>The website stops being the destination. It becomes the source.</H3>
-          <P>
+        {/* The talk's opening picture, and the page was flat without it. Every
+            surface points IN at the traveler: attention scattered, none of it
+            under your control. It reverses in the next Split, which is the
+            whole argument. */}
+        <Split
+          flip
+          figure={
+            <div className="overflow-x-auto rounded-sm bg-esto-navy p-6 sm:p-8">
+              <Radial
+                surface="navy"
+                arrows="in"
+                pulse
+                width={520}
+                height={360}
+                coreSize={130}
+                center={{ label: 'Traveler' }}
+                nodes={[
+                  { label: 'AI assistants', emphasis: true },
+                  { label: 'Social' },
+                  { label: 'Creators' },
+                  { label: 'Website' },
+                  { label: 'Maps' },
+                  { label: 'Search' },
+                ]}
+              />
+              <ColCaption>
+                Every surface pointing in at the traveler. Attention scattered, and almost none of it yours.
+              </ColCaption>
+            </div>
+          }
+        >
+          <ColHead>Discovery scattered. Data commoditized.</ColHead>
+          <ColP>
+            The traveler now sits at the centre of a dozen surfaces, and your website is one of them — sampled
+            alongside social, creators, maps, search and, increasingly, an assistant that speaks for all of them.
+          </ColP>
+          <div className="mt-8">
+            <StatTiles
+              surface="white"
+              direction="column"
+              tiles={[
+                { value: '40%', label: 'of travelers globally already plan trips with AI tools' },
+                { value: '#1', label: 'travel & hospitality is the top industry category for ChatGPT queries' },
+                { value: '+2,215%', label: 'growth in AI referral traffic to travel sites, Oct 2024 – May 2026' },
+              ]}
+            />
+          </div>
+          <ColCaption>Industry context — the only external figures in this research.</ColCaption>
+        </Split>
+
+        {/* And the same diagram reversed. Two pictures, one argument. */}
+        <Split
+          figure={
+            <div className="overflow-x-auto rounded-sm bg-esto-capitol p-6 sm:p-8">
+              <Radial
+                surface="capitol"
+                arrows="out"
+                width={520}
+                height={360}
+                coreSize={140}
+                center={{ label: 'Destination intelligence', sub: 'the website, rebuilt as a system of record' }}
+                nodes={[
+                  { label: 'Search engines' },
+                  { label: 'PR & earned' },
+                  { label: 'Partners & OTAs' },
+                  { label: 'Social & creators' },
+                  { label: 'Paid media' },
+                  { label: 'LLMs / AI answers' },
+                ]}
+              />
+              <ColCaption>The same picture, arrows reversed. You are the source they all draw from.</ColCaption>
+            </div>
+          }
+        >
+          <ColHead>The website stops being the destination. It becomes the source.</ColHead>
+          <ColP>
             The old picture put your website at the end of a journey: the traveler discovers you somewhere, and
-            eventually arrives. The new picture reverses the arrows. You are no longer one of the surfaces being
+            eventually arrives. The new one reverses the arrows. You are no longer one of the surfaces being
             sampled — you are the thing every other surface draws from.
-          </P>
-          <Figure caption="The same diagram the talk opens and closes on, with the arrows pointing outward.">
-            <Callout surface="white" variant="invert" size="lg">
-              We stop competing for the click and start supplying the answer. Authority is reclaimed by becoming the
-              trusted source of truth for the destination — for humans and for machines.
+          </ColP>
+          <div className="mt-8">
+            <Callout surface="white" variant="invert">
+              We stop competing for the click and start supplying the answer. Authority is reclaimed by becoming
+              the trusted source of truth for the destination — for humans and for machines.
             </Callout>
-          </Figure>
+          </div>
+        </Split>
+
+        <Prose>
           <P>
             None of which changes what a DMO is for. The mission is the same: make the destination better, grow the
             visitor economy, do tourism responsibly. What changes is the <b>how</b> — the surfaces travelers
@@ -113,22 +210,36 @@ export default function Site() {
           <H3>The mechanics still matter</H3>
           <P>
             Before anything else: a bot has to be able to get in and read the page. This part is not new and it is
-            not glamorous, but skip it and nothing else on this page works.
+            not glamorous, but skip it and nothing else below works.
           </P>
-          <Figure caption="The route a crawler physically takes through a site.">
-            <Pipeline
-              surface="white"
-              direction="vertical"
-              size="sm"
-              steps={[
-                { label: 'Bot arrives' },
-                { label: 'Checks the door', sub: 'robots.txt · llms.txt' },
-                { label: 'Fetches the page', sub: 'HTML — often without running JS' },
-                { label: 'Reads the labels', sub: 'headings · schema · facts' },
-                { label: 'Uses or cites' },
-              ]}
-            />
+        </Prose>
+
+        {/* Horizontal, on its own full width, with the dotted travel line
+            running left to right. The deck runs it vertically because a
+            half-slide is narrow; a page section is not, and across is how a
+            route reads. It scrolls inside its own box on a phone. */}
+        <Wide>
+          <Figure
+            caption="The route a crawler physically takes through your site, in order."
+            scroll
+          >
+            <div className="min-w-[860px] rounded-sm bg-esto-white p-8">
+              <Pipeline
+                surface="white"
+                size="sm"
+                steps={[
+                  { label: 'Bot arrives' },
+                  { label: 'Checks the door', sub: 'robots.txt · llms.txt' },
+                  { label: 'Fetches the page', sub: 'HTML — often without running JS' },
+                  { label: 'Reads the labels', sub: 'headings · schema · facts' },
+                  { label: 'Uses or cites' },
+                ]}
+              />
+            </div>
           </Figure>
+        </Wide>
+
+        <Prose>
           <Figure caption="Seven checks. None of them are new; all of them are still load-bearing.">
             <PlainList
               surface="white"
@@ -225,22 +336,66 @@ export default function Site() {
             never seen, each reaching for something different: a ranking, a named publication, a hard fact, the
             current year, an official source, community opinion.
           </P>
-          <Figure caption="Two retrieval philosophies. ChatGPT shatters a question into nine separate hunts; Gemini stays closer to the traveler's wording.">
-            <BarChart
-              surface="white"
-              data={[
-                { label: 'ChatGPT — searches per prompt', value: 9.13, display: '9.13', emphasis: true },
-                { label: 'Gemini — searches per prompt', value: 3.71, display: '3.71' },
-              ]}
-            />
-          </Figure>
+        </Prose>
 
-          <H3>What those searches are hunting</H3>
-          <P>
-            The model's first move, 85% of the time, is to find somebody else's "best of" list. Third-party
-            rankings are its shortlisting machine. Scrutiny — problems, complaints, "is it worth it" — accounts for
-            0.9% at this stage. Almost no suspicion, yet.
-          </P>
+        <Split
+          figure={
+            <div className="rounded-sm bg-esto-mist p-8">
+              <BarChart
+                surface="mist"
+                data={[
+                  { label: 'ChatGPT — searches per prompt', value: 9.13, display: '9.13', emphasis: true },
+                  { label: 'Gemini — searches per prompt', value: 3.71, display: '3.71' },
+                ]}
+              />
+              <ColCaption>Searches run per prompt, by model.</ColCaption>
+            </div>
+          }
+        >
+          <ColHead>Two retrieval philosophies</ColHead>
+          <ColP>
+            ChatGPT shatters a question into nine separate hunts. Gemini stays much closer to the traveler's
+            original wording. Same question, two completely different reading strategies — and two different sets
+            of pages read as a result.
+          </ColP>
+        </Split>
+
+        <Split
+          flip
+          figure={
+            <div className="rounded-sm bg-esto-mist p-8">
+              <BarChart
+                surface="mist"
+                data={[
+                  { label: 'Ranking (best, top, leading)', value: 85.2, display: '85.2%', emphasis: true },
+                  { label: 'Official / authority source', value: 36.3, display: '36.3%' },
+                  { label: 'Recency (year, latest, current)', value: 34.5, display: '34.5%' },
+                  { label: 'Branded (names a destination)', value: 30.8, display: '30.8%' },
+                  { label: 'Proof / awards / rankings', value: 28.7, display: '28.7%' },
+                  { label: 'Guides (how to, tips)', value: 23.2, display: '23.2%' },
+                  { label: 'Reviews', value: 8.3, display: '8.3%' },
+                  { label: 'Scrutiny (problems, worth it?)', value: 0.9, display: '0.9%' },
+                ]}
+              />
+              <ColCaption>
+                % of destination questions producing each search intent. Categories overlap.
+              </ColCaption>
+            </div>
+          }
+        >
+          <ColHead>The model's first move: find someone else's list</ColHead>
+          <ColP>
+            85% of the time it goes hunting for a third-party "best of" list. Rankings are its shortlisting
+            machine, and they are written by people you do not employ.
+          </ColP>
+          <ColP>
+            Now look at the bottom of that chart. Scrutiny — problems, complaints, "is it worth it" — is 0.9%. At
+            this stage the model is almost incapable of suspicion. Hold that thought; it flips completely once you
+            are named.
+          </ColP>
+        </Split>
+
+        <Prose>
           <P>
             Strip the place names out of all 17,272 searches and count what is left, and the most common phrase in
             the entire corpus is not a season, an activity or a landmark.
@@ -273,20 +428,36 @@ export default function Site() {
             enormous. The open question is whether the supply shows up.
           </P>
 
-          <H3>The bots check the date</H3>
-          <P>
-            34.5% of destination questions trigger at least one recency search — a named year, "latest", "current".
-            "2024 2025" is the seventh most common phrase in the entire corpus, 390 occurrences. The models append
-            years to their own searches: they are actively filtering for current information, and an undated page
-            cannot prove it is current.
-          </P>
-          <Figure>
+        </Prose>
+
+        <Split
+          figure={
+            <div className="rounded-sm bg-esto-mist p-8">
+              <StatTiles
+                surface="mist"
+                direction="column"
+                tiles={[
+                  { value: '34.5%', label: 'of destination questions trigger at least one recency search — a named year, "latest", "current"' },
+                  { value: '390', label: '"2024 2025" is the 7th most common phrase in the entire corpus' },
+                ]}
+              />
+            </div>
+          }
+        >
+          <ColHead>The bots check the date</ColHead>
+          <ColP>
+            The models append years to their own searches. They are actively filtering for current information —
+            and an undated page cannot prove it is current.
+          </ColP>
+          <div className="mt-8">
             <Callout surface="white" variant="invert">
               Stale loses silently. Date your pages. Refresh the seasonal ones. Keep "current" pages actually
               current.
             </Callout>
-          </Figure>
+          </div>
+        </Split>
 
+        <Prose>
           <H3>The model comparison-shops your rivals. Every time.</H3>
           <P>
             43.5% of fan-out searches name a rival destination — and when it happens, the model pulls in 7.4
@@ -352,39 +523,68 @@ export default function Site() {
             is written by people you have never commissioned.
           </P>
 
-          <H3>The headline: absent at discovery, dominant at confirmation</H3>
-          <P>
-            Split the citations by what kind of question was asked, and the same website behaves like two different
-            websites. This held for eight of eight DMOs, with no exceptions.
-          </P>
-          <Figure caption="Your own site's share of citations, before and after the model names you.">
+        </Prose>
+
+        <Split
+          figure={
             <div className="rounded-sm bg-esto-mist p-8">
               <StatTiles
                 surface="mist"
+                direction="column"
                 tiles={[
                   { value: '1.4%', wordy: true, label: 'Before they name you — of category-question citations land on your website' },
-                  { value: '29.1%', wordy: true, label: 'After they name you — of destination-question citations, the single largest source in the answer' },
+                  { value: '29.1%', wordy: true, label: 'After they name you — the single largest source in the answer' },
                 ]}
               />
+              <ColCaption>Own-site share of citations. 8 of 8 DMOs, no exceptions.</ColCaption>
             </div>
-          </Figure>
-          <P>
-            You are almost invisible while the model is deciding who to consider, and you are the most-read source
-            in the room once it has decided. Which means the fight is not for the confirmation stage — you already
-            own it. It is for the shortlist.
-          </P>
+          }
+        >
+          <ColHead>Absent at discovery. Dominant at confirmation.</ColHead>
+          <ColP>
+            Split the citations by what kind of question was asked and the same website behaves like two entirely
+            different websites.
+          </ColP>
+          <ColP>
+            You are close to invisible while the model decides who to consider, and the most-read source in the
+            room once it has decided. Which means the fight is not for the confirmation stage — you already own
+            that one. It is for the shortlist.
+          </ColP>
+        </Split>
 
-          <H3>Salesperson, then investigator</H3>
-          <P>
-            The most useful frame we found: the model changes character between those two stages. In category mode
-            it behaves like a salesperson — hunting "best of" lists, leaning on awards and proof, praising almost
-            everyone (97% positive, and almost incapable of criticism). Once you are named, it turns investigator:
-            it goes looking for specifics, costs, conditions, and the problems it skipped earlier.
-          </P>
-          <P>
-            Those two readers want different pages. Most DMO sites are written entirely for the first one.
-          </P>
+        <Split
+          flip
+          align="top"
+          figure={
+            <div className="overflow-x-auto rounded-sm bg-esto-mist p-8">
+              <DataTable
+                surface="mist"
+                size="sm"
+                columns={['', 'Category mode', 'Named mode']}
+                rows={[
+                  { cells: ['Behaviour', 'Sells you a shortlist', 'Checks the specifics'] },
+                  { cells: ['Sources', '"Best of" lists, 9 of 10 questions', 'Official and primary sources'] },
+                  { cells: ['Evidence', 'Awards and proof', 'Costs, conditions, logistics'] },
+                  { cells: ['Sentiment', '97% positive', '80% positive'], highlight: true },
+                ]}
+              />
+              <ColCaption>The same model, two characters.</ColCaption>
+            </div>
+          }
+        >
+          <ColHead>Salesperson, then investigator</ColHead>
+          <ColP>
+            The most useful frame we found. In category mode the model behaves like a salesperson — hunting "best
+            of" lists, leaning on awards, praising almost everyone and almost incapable of criticism.
+          </ColP>
+          <ColP>
+            Once you are named it turns investigator: specifics, costs, conditions, and the problems it skipped
+            earlier. Those two readers want different pages, and most DMO sites are written entirely for the first
+            one.
+          </ColP>
+        </Split>
 
+        <Prose>
           <H3>Every model has a personality</H3>
           <P>
             There are different search indexes underneath: Bing behind ChatGPT, Google behind Gemini and AI Mode,
@@ -420,6 +620,11 @@ export default function Site() {
             pages being cited are the ones nobody redesigns, nobody features, and nobody checks the render of.
           </P>
         </Prose>
+
+        <ContactCard
+          title="Want to know what your own fan-out looks like?"
+          body="We can run this for a single destination — the searches, the citations, the rival set the models actually assemble. If you're curious what yours looks like, just ask."
+        />
       </Section>
 
       {/* ══ PART 2 ═════════════════════════════════════════════════════ */}
@@ -510,6 +715,11 @@ export default function Site() {
             down to owning the centre.
           </P>
         </Prose>
+
+        <ContactCard
+          title="Never taken your baseline?"
+          body="Most DMOs haven't. It's the number every strategy conversation in this research starts from, and it takes less to establish than you'd think. Happy to talk it through."
+        />
       </Section>
 
       {/* ══ PART 3 ═════════════════════════════════════════════════════ */}
@@ -666,6 +876,8 @@ export default function Site() {
             taste at the individual level.
           </P>
         </Prose>
+
+        <ContactCard />
       </Section>
 
       {/* ══ SOURCES ════════════════════════════════════════════════════ */}
@@ -690,7 +902,34 @@ export default function Site() {
             conversation-level or query-level — which is why the ChatGPT figure is quoted as a range.
           </P>
           <Rise>
-            <ol className="mt-10 border-t border-esto-navy/15">
+            <div className="mt-10 rounded-sm border-l-[5px] border-mmgy bg-esto-mist px-7 py-7">
+              <p className="font-citrus text-[22px] uppercase leading-[1.15] text-esto-navy">
+                The future isn't reading this. It's being able to question it.
+              </p>
+              <p className="font-gotham mt-4 text-[16px] leading-[1.6] text-esto-navy/75">
+                Every figure above is in a single markdown file — units, bases and provenance included. Upload it
+                to whichever assistant you use and ask it the things that matter to your destination.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={DATA_FILE}
+                  download
+                  className="font-gotham rounded-esto bg-mmgy px-6 py-3 text-[12px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+                >
+                  Download the .md file
+                </a>
+                <a
+                  href="/downloads"
+                  className="font-gotham rounded-esto border border-esto-navy/25 px-6 py-3 text-[12px] font-black uppercase tracking-[0.12em] text-esto-navy transition-colors hover:bg-esto-navy/5"
+                >
+                  What is this?
+                </a>
+              </div>
+            </div>
+          </Rise>
+
+          <Rise>
+            <ol className="mt-14 border-t border-esto-navy/15">
               {SOURCES.map((line, i) => (
                 <li
                   key={line}
@@ -714,41 +953,60 @@ export default function Site() {
 
 /* ── Hero ────────────────────────────────────────────────────────────────── */
 
+/**
+ * The title slide's arc, rebuilt for the page.
+ *
+ * Two marks side by side under one "Presented at ESTO 2026" line: MMGY made the
+ * research, U.S. Travel hosted it, and neither of those is a headline. The
+ * welcome is written to be read by someone who was in the room a week ago, so
+ * it thanks them first and sells nothing.
+ */
 function Hero() {
   return (
-    <div className="relative overflow-hidden bg-esto-navy px-5 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto max-w-[1000px]">
+    <ArcHero src="/esto/photos/philadelphia-skyline-dusk.jpg" alt="" duotone="capitol">
+      <div className="mx-auto max-w-[1080px]">
         <Rise>
-          <div className="mb-10 flex flex-wrap items-center gap-x-5 gap-y-4">
-            <MmgyLogo variant="brand" width={44} title="MMGY" />
-            <span className="font-gotham text-[12px] font-black uppercase tracking-[0.18em] text-esto-white/50">
-              MMGY Research
-            </span>
-            <span className="h-4 w-px bg-esto-white/25" />
-            <span className="font-gotham text-[12px] font-black uppercase tracking-[0.18em] text-esto-white/50">
+          <div className="mb-12">
+            <p className="font-gotham mb-5 text-[11px] font-black uppercase tracking-[0.2em] text-esto-white/45">
               Presented at ESTO 2026
-            </span>
+            </p>
+            <div className="flex flex-wrap items-center gap-6">
+              <MmgyLogo variant="brand" width={48} title="MMGY" />
+              <span className="h-9 w-px bg-esto-white/25" />
+              <EstoLogo variant="white" width={128} bare />
+            </div>
           </div>
         </Rise>
 
         <Rise delay={0.05}>
-          <h1 className="font-citrus text-[52px] uppercase leading-[0.98] text-esto-white sm:text-[92px]">
+          <h1 className="font-citrus text-[52px] uppercase leading-[0.98] text-esto-white sm:text-[88px]">
             Beyond <span className="text-esto-sky">Search</span>
           </h1>
         </Rise>
 
         <Rise delay={0.1}>
-          <p className="font-gotham mt-6 max-w-[640px] text-[22px] leading-[1.45] text-esto-white/85 sm:text-[28px]">
+          <p className="font-gotham mt-6 max-w-[640px] text-[22px] leading-[1.45] text-esto-white/85 sm:text-[26px]">
             Rethinking destination discoverability.
           </p>
         </Rise>
 
         <Rise delay={0.15}>
-          <p className="font-gotham mt-10 max-w-[560px] text-[16px] leading-[1.65] text-esto-white/60">
-            David Kenworthy · Vice President, Product &amp; Innovation, MMGY
-            <br />
-            U.S. Travel's ESTO 2026 · Philadelphia
-          </p>
+          <div className="font-gotham mt-10 max-w-[600px] space-y-4 text-[16px] leading-[1.7] text-esto-white/70">
+            <p>
+              Thank you so much for coming along to the session at ESTO — it was a genuine pleasure to share this
+              with you. We've put together this little hub so everything we talked about is somewhere you can
+              actually get at it.
+            </p>
+            <p>
+              All we really care about is that you leave asking better questions and stay curious. If anything here
+              sparks a thought, a query, or a flat disagreement, I would love to hear it and keep the conversation
+              going.
+            </p>
+            <p className="text-esto-white/85">
+              Good luck out there — and here's to being found.
+            </p>
+            <p className="text-esto-white/55">David Kenworthy · VP, Product &amp; Innovation, MMGY</p>
+          </div>
         </Rise>
 
         <Rise delay={0.2}>
@@ -760,23 +1018,19 @@ function Hero() {
               View the slides
             </a>
             <a
-              href="#overview"
-              className="font-gotham rounded-esto border border-esto-white/30 px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
+              href={DATA_FILE}
+              download
+              className="font-gotham rounded-esto border border-esto-white/35 px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
             >
-              Read the research
+              Download the .md file
             </a>
           </div>
         </Rise>
 
         <Rise delay={0.25}>
-          <div className="mt-20 flex items-center gap-4 border-t border-esto-white/15 pt-8">
-            <span className="font-gotham text-[11px] font-black uppercase tracking-[0.18em] text-esto-white/40">
-              Presented at
-            </span>
-            <EstoLogo variant="white" width={104} bare />
-          </div>
+          <ScrollCue />
         </Rise>
       </div>
-    </div>
+    </ArcHero>
   )
 }

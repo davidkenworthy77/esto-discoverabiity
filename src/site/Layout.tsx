@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { EASE } from '../components/kit/motion'
 import { EstoLogo } from '../components/kit/Brand'
 import { MmgyLogo } from '../components/kit/MmgyLogo'
+import { Photo } from '../components/kit/Media'
 
 /* ══════════════════════════════════════════════════════════════════════════
    THE SITE — chrome and primitives for the written version of the talk.
@@ -31,6 +32,10 @@ export const SECTIONS: SiteSection[] = [
   { id: 'sources', label: 'Sources' },
 ]
 
+/** Where the raw research lives. One constant — it is linked from six places. */
+export const DATA_FILE = '/beyond-search-data.md'
+export const CONTACT_EMAIL = 'dkenworthy@mmgy.com'
+
 /* ── Header ──────────────────────────────────────────────────────────────── */
 
 export function SiteHeader() {
@@ -58,12 +63,12 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav className="ml-auto hidden items-center gap-7 lg:flex">
+        <nav className="ml-auto hidden items-center gap-6 xl:flex">
           {SECTIONS.map(s => (
             <a
               key={s.id}
               href={`#${s.id}`}
-              className={`font-gotham text-[13px] font-bold uppercase tracking-[0.12em] transition-colors ${
+              className={`font-gotham whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.12em] transition-colors ${
                 active === s.id ? 'text-mmgy' : 'text-esto-navy/60 hover:text-esto-navy'
               }`}
             >
@@ -73,8 +78,14 @@ export function SiteHeader() {
         </nav>
 
         <a
+          href="/downloads"
+          className="font-gotham ml-auto hidden shrink-0 whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.12em] text-esto-navy/60 transition-colors hover:text-esto-navy sm:block xl:ml-0"
+        >
+          Download
+        </a>
+        <a
           href="/deck"
-          className="font-gotham ml-auto shrink-0 rounded-esto bg-mmgy px-5 py-2.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 lg:ml-0"
+          className="font-gotham ml-auto shrink-0 whitespace-nowrap rounded-esto bg-mmgy px-5 py-2.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:ml-6 xl:ml-0"
         >
           View the slides
         </a>
@@ -272,12 +283,27 @@ export function SiteFooter() {
                 <EstoLogo variant="white" width={128} bare />
               </div>
             </div>
-            <a
-              href="/deck"
-              className="font-gotham rounded-esto bg-mmgy px-6 py-3 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
-            >
-              View the slides
-            </a>
+            <div className="flex flex-col gap-3 sm:items-end">
+              <a
+                href="/deck"
+                className="font-gotham rounded-esto bg-mmgy px-6 py-3 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+              >
+                View the slides
+              </a>
+              <a
+                href={DATA_FILE}
+                download
+                className="font-gotham rounded-esto border border-esto-white/30 px-6 py-3 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
+              >
+                Download the .md file
+              </a>
+              <a
+                href={`mailto:${CONTACT_EMAIL}?subject=Beyond%20Search%20%E2%80%94%20ESTO%202026`}
+                className="font-gotham mt-1 text-center text-[13px] font-bold text-esto-white/60 transition-colors hover:text-esto-white sm:text-right"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </div>
           </div>
         </div>
 
@@ -287,5 +313,170 @@ export function SiteFooter() {
         </p>
       </div>
     </footer>
+  )
+}
+
+/* ── Two-column ──────────────────────────────────────────────────────────── */
+
+/**
+ * Evidence on one side, the reading of it on the other.
+ *
+ * The deck's default shape, and the page was poorer for not having it: a long
+ * run of single-column prose with a figure dropped in every so often reads as a
+ * transcript, and the argument stops being visible in the layout. Collapses to
+ * one column under 900px, figure first — on a phone the chart is the thing
+ * worth seeing and the commentary can follow it.
+ */
+export function Split({
+  figure,
+  children,
+  flip = false,
+  align = 'center',
+}: {
+  figure: ReactNode
+  children: ReactNode
+  /** Put the words on the left instead. Alternate down a long section. */
+  flip?: boolean
+  align?: 'center' | 'top'
+}) {
+  return (
+    <Rise>
+      <div
+        className={`mx-auto mt-14 grid max-w-[1080px] gap-10 lg:grid-cols-2 lg:gap-16 ${
+          align === 'top' ? 'lg:items-start' : 'lg:items-center'
+        }`}
+      >
+        <div className={`min-w-0 ${flip ? 'lg:order-2' : ''}`}>{figure}</div>
+        <div className={`min-w-0 ${flip ? 'lg:order-1' : ''}`}>{children}</div>
+      </div>
+    </Rise>
+  )
+}
+
+/** A heading and body sized for a Split column rather than the reading measure. */
+export function ColHead({ children }: { children: ReactNode }) {
+  return (
+    <h3 className="font-citrus text-[26px] uppercase leading-[1.15] text-esto-navy sm:text-[32px]">{children}</h3>
+  )
+}
+
+export function ColP({ children }: { children: ReactNode }) {
+  return <p className="font-gotham mt-5 text-[17px] leading-[1.7] text-esto-navy/85">{children}</p>
+}
+
+/** The caption that belongs under a figure inside a Split. */
+export function ColCaption({ children }: { children: ReactNode }) {
+  return <p className="font-gotham mt-4 text-[13px] leading-[1.5] text-esto-navy/50">{children}</p>
+}
+
+/* ── Arc ─────────────────────────────────────────────────────────────────── */
+
+/**
+ * The client's signature layout, rebuilt responsive.
+ *
+ * `ArcFrame` in the kit does this for the deck, but its geometry is fixed pixels
+ * against a 1600×900 canvas — dropped on a page that can be 375px or 2560px
+ * wide, the circle lands somewhere arbitrary. Here the circle is sized in `vw`
+ * and pinned to an edge, so the curve stays the same shape at every width.
+ *
+ * The circle is a plain div rather than an SVG or a border-radius on the photo:
+ * it has to be able to sit *over* the image and carry the content's ground
+ * colour, and that is all a circle of background colour does.
+ */
+export function ArcHero({
+  src,
+  alt = '',
+  children,
+  duotone = 'capitol',
+}: {
+  src?: string
+  alt?: string
+  children: ReactNode
+  duotone?: 'capitol' | 'navy' | 'sky' | 'coral'
+}) {
+  return (
+    <div className="relative isolate overflow-hidden bg-esto-navy">
+      <div className="absolute inset-0">
+        <Photo src={src} alt={alt} duotone={duotone} className="h-full w-full" placeholderLabel="" />
+      </div>
+
+      {/* Navy wash under the copy on narrow screens, where the circle has moved
+          off to the side and the words would otherwise sit on the photograph. */}
+      <div className="absolute inset-0 bg-esto-navy/70 lg:hidden" />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute hidden rounded-full bg-esto-navy lg:block"
+        style={{ width: '150vw', height: '150vw', left: '-84vw', top: '50%', transform: 'translateY(-50%)' }}
+      />
+
+      <div className="relative px-5 py-24 sm:px-8 sm:py-28">{children}</div>
+    </div>
+  )
+}
+
+/* ── Calls to action ─────────────────────────────────────────────────────── */
+
+/**
+ * The "ask me something" beat.
+ *
+ * Placed at the end of each part rather than once at the bottom. A reader who
+ * has a question has it while they are reading the thing that raised it, and by
+ * the footer they have either scrolled past the moment or left.
+ */
+export function ContactCard({
+  title = 'Got a question about your destination?',
+  body,
+}: {
+  title?: string
+  body?: ReactNode
+}) {
+  return (
+    <Rise>
+      <div className="mx-auto mt-20 max-w-[1000px] rounded-sm border border-esto-navy/12 bg-esto-mist px-8 py-10 sm:px-12 sm:py-12">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-[540px]">
+            <h3 className="font-citrus text-[24px] uppercase leading-[1.15] text-esto-navy sm:text-[28px]">
+              {title}
+            </h3>
+            <p className="font-gotham mt-4 text-[16px] leading-[1.6] text-esto-navy/75">
+              {body ?? (
+                <>
+                  This research raises more questions than it settles — which is rather the point. If something
+                  here doesn't fit your destination, or you want to know what it would look like for you, I'd love
+                  to hear from you.
+                </>
+              )}
+            </p>
+          </div>
+          <a
+            href={`mailto:${CONTACT_EMAIL}?subject=Beyond%20Search%20%E2%80%94%20ESTO%202026`}
+            className="font-gotham shrink-0 self-start rounded-esto bg-mmgy px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:self-auto"
+          >
+            Email David
+          </a>
+        </div>
+      </div>
+    </Rise>
+  )
+}
+
+/** The nudge that says there is more below the fold. */
+export function ScrollCue({ href = '#overview', label = 'Read the research' }: { href?: string; label?: string }) {
+  return (
+    <a
+      href={href}
+      className="group mt-16 inline-flex flex-col items-start gap-3 text-esto-white/55 transition-colors hover:text-esto-white"
+    >
+      <span className="font-gotham text-[11px] font-black uppercase tracking-[0.18em]">{label}</span>
+      <motion.span
+        aria-hidden="true"
+        animate={{ y: [0, 7, 0] }}
+        transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+        className="block text-[22px] leading-none"
+      >
+        ↓
+      </motion.span>
+    </a>
   )
 }

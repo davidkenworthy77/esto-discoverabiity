@@ -10,6 +10,7 @@ orange is legal on the site and illegal on a slide — see the colour rules belo
 | Route | What |
 |---|---|
 | `/` | The written version. The public front door. |
+| `/downloads` | The research as a markdown file, and why it exists. |
 | `/deck` | The talk as presented. `?mode=scroll` to send it, `?templates=1` for the layout appendix, `?still=1` to freeze the builds. |
 | `/kit` | The style library. |
 
@@ -40,7 +41,9 @@ npm run build      # tsc -b && vite build — must pass before anything ships
 | `src/deck/render.tsx` | Data → slides. One arm per kind; per-kind defaults live here. |
 | `src/deck/archive.tsx` | The layout appendix. **Never delete.** Off the public deck; reachable at `/deck?templates=1`. |
 | `src/pages/Site.tsx` | **The website.** The talk, rewritten for reading. |
-| `src/site/Layout.tsx` | The site's chrome — header, nav, footer, section primitives. |
+| `src/site/Layout.tsx` | The site's chrome — header, nav, footer, `Split`, `ArcHero`, `ContactCard`. |
+| `src/pages/Downloads.tsx` | The download page. |
+| `public/beyond-search-data.md` | **The dataset.** Hand-written, not generated — keep it in step with `content.tsx` by hand. |
 | `src/components/kit/MmgyLogo.tsx` | The agency mark. Mono on the deck, brand orange on the site. |
 | `index.html` | Meta, OG tags and the `noscript` floor. |
 | `vercel.json` · `public/_redirects` | SPA rewrites, so `/deck` survives a hard refresh. |
@@ -82,6 +85,16 @@ npm run build      # tsc -b && vite build — must pass before anything ships
   side they read as one colour printed badly rather than two brands. On the deck
   the agency mark is drawn monochrome in the slide's ink and captioned "Research
   by" — a credit, not a second logo. On the website it is the real thing.
+- **The site is two columns by default, not one.** A long run of single-column
+  prose with a figure dropped in every so often reads as a transcript, and the
+  argument stops being visible in the layout. `Split` is the page's workhorse —
+  evidence one side, the reading of it on the other, alternating with `flip`.
+  Reach for `Prose` only for the connective passages between them.
+- **The dataset is hand-written.** `public/beyond-search-data.md` is not
+  generated from `content.tsx`, because JSX does not translate to good markdown
+  and the file is written for a model to navigate — units, bases and provenance
+  on every figure. **Change a number in the deck and you must change it there
+  too.** Nothing checks this for you.
 - **The site reuses the deck's blocks.** The charts, tables and diagrams on `/`
   are the same components the room saw, keeping their ESTO surfaces. The MMGY
   house is the chrome around them. Do not restyle a block to match the site, and
