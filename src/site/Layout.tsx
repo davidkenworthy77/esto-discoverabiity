@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
+import { useLocation } from 'react-router-dom'
 import { EASE } from '../components/kit/motion'
 import { EstoLogo } from '../components/kit/Brand'
 import { MmgyLogo } from '../components/kit/MmgyLogo'
@@ -40,6 +41,7 @@ export const CONTACT_EMAIL = 'dkenworthy@mmgy.com'
 /* ── Header ──────────────────────────────────────────────────────────────── */
 
 export function SiteHeader() {
+  const atHome = useLocation().pathname === '/'
   const active = useActiveSection()
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
@@ -72,11 +74,16 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-[1180px] items-center gap-6 px-5 sm:px-8">
-        <a href="#top" className="flex shrink-0 items-center gap-3" aria-label="MMGY — Beyond Search">
+        {/* `#top` only means anything on the article, which is the one page
+            that has an element with that id — on /downloads it was a link to
+            nowhere. Off the homepage it goes home; on it, it still just scrolls
+            up rather than reloading the page you are already reading. */}
+        <a
+          href={atHome ? '#top' : '/'}
+          className="flex shrink-0 items-center transition-opacity hover:opacity-80"
+          aria-label="MMGY — Beyond Search, home"
+        >
           <MmgyLogo variant="brand" width={34} title="" />
-          <span className="font-citrus hidden text-[19px] uppercase leading-none text-esto-navy sm:block">
-            Beyond Search
-          </span>
         </a>
 
         <nav className="ml-auto hidden items-center gap-6 xl:flex">
@@ -102,7 +109,7 @@ export function SiteHeader() {
           </a>
           <a
             href="/deck"
-            className="font-gotham hidden whitespace-nowrap rounded-esto bg-mmgy-ink px-5 py-2.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:block"
+            className="font-gotham hidden whitespace-nowrap rounded-esto bg-mmgy-ink px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:block"
           >
             View the slides
           </a>
@@ -157,13 +164,13 @@ export function SiteHeader() {
             <div className="mt-7 flex flex-col gap-3">
               <a
                 href="/deck"
-                className="font-gotham rounded-esto bg-mmgy-ink px-6 py-3.5 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white"
+                className="font-gotham rounded-esto bg-mmgy-ink px-6 py-3.5 text-center text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white"
               >
                 View the slides
               </a>
               <a
                 href="/downloads"
-                className="font-gotham rounded-esto border border-esto-navy/25 px-6 py-3.5 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-navy"
+                className="font-gotham rounded-esto border border-esto-navy/25 px-6 py-3.5 text-center text-[13px] font-bold uppercase tracking-[0.12em] text-esto-navy"
               >
                 Download the data
               </a>
@@ -373,14 +380,14 @@ export function SiteFooter() {
             <div className="flex flex-col gap-3 sm:items-end">
               <a
                 href="/deck"
-                className="font-gotham rounded-esto bg-mmgy-ink px-6 py-3 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+                className="font-gotham rounded-esto bg-mmgy-ink px-6 py-3 text-center text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
               >
                 View the slides
               </a>
               <a
                 href={DATA_FILE}
                 download
-                className="font-gotham rounded-esto border border-esto-white/30 px-6 py-3 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
+                className="font-gotham rounded-esto border border-esto-white/30 px-6 py-3 text-center text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
               >
                 Download the .md file
               </a>
@@ -547,7 +554,7 @@ export function ContactCard({
           </div>
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=Beyond%20Search%20%E2%80%94%20ESTO%202026`}
-            className="font-gotham shrink-0 self-start rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:self-auto"
+            className="font-gotham shrink-0 self-start rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:self-auto"
           >
             Email David
           </a>

@@ -44,7 +44,7 @@ export default function Downloads() {
               <a
                 href={DATA_FILE}
                 download
-                className="font-gotham rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+                className="font-gotham rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
               >
                 Download the .md file
               </a>
@@ -52,7 +52,7 @@ export default function Downloads() {
                 href={DATA_FILE}
                 target="_blank"
                 rel="noreferrer"
-                className="font-gotham rounded-esto border border-esto-white/30 px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
+                className="font-gotham rounded-esto border border-esto-white/30 px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
               >
                 Read it in the browser
               </a>
@@ -131,7 +131,7 @@ export default function Downloads() {
               </div>
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=Beyond%20Search%20%E2%80%94%20a%20question%20about%20the%20data`}
-                className="font-gotham shrink-0 rounded-esto bg-mmgy-ink px-7 py-3.5 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+                className="font-gotham shrink-0 rounded-esto bg-mmgy-ink px-7 py-3.5 text-center text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
               >
                 {CONTACT_EMAIL}
               </a>

@@ -923,13 +923,13 @@ export default function Site() {
                 <a
                   href={DATA_FILE}
                   download
-                  className="font-gotham rounded-esto bg-mmgy-ink px-6 py-3 text-[12px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+                  className="font-gotham rounded-esto bg-mmgy-ink px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
                 >
                   Download the .md file
                 </a>
                 <a
                   href="/downloads"
-                  className="font-gotham rounded-esto border border-esto-navy/25 px-6 py-3 text-[12px] font-black uppercase tracking-[0.12em] text-esto-navy transition-colors hover:bg-esto-navy/5"
+                  className="font-gotham rounded-esto border border-esto-navy/25 px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-esto-navy transition-colors hover:bg-esto-navy/5"
                 >
                   What is this?
                 </a>
@@ -1026,14 +1026,14 @@ function Hero() {
           <div className="mt-12 flex flex-wrap items-center gap-4">
             <a
               href="/deck"
-              className="font-gotham rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+              className="font-gotham rounded-esto bg-mmgy-ink px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
             >
               View the slides
             </a>
             <a
               href={DATA_FILE}
               download
-              className="font-gotham rounded-esto border border-esto-white/35 px-7 py-3.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
+              className="font-gotham rounded-esto border border-esto-white/35 px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-esto-white transition-colors hover:bg-esto-white/10"
             >
               Download the .md file
             </a>
