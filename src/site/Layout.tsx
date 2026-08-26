@@ -41,6 +41,7 @@ export const CONTACT_EMAIL = 'dkenworthy@mmgy.com'
 export function SiteHeader() {
   const active = useActiveSection()
   const [solid, setSolid] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 12)
@@ -49,10 +50,24 @@ export function SiteHeader() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Escape closes, and the body locks while the panel is open so the page
+  // underneath does not scroll away behind it on iOS.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+    }
+  }, [open])
+
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors ${
-        solid ? 'border-esto-navy/10 bg-esto-white/95 backdrop-blur' : 'border-transparent bg-esto-white'
+        solid || open ? 'border-esto-navy/10 bg-esto-white/95 backdrop-blur' : 'border-transparent bg-esto-white'
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-[1180px] items-center gap-6 px-5 sm:px-8">
@@ -77,19 +92,90 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <a
-          href="/downloads"
-          className="font-gotham ml-auto hidden shrink-0 whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.12em] text-esto-navy/60 transition-colors hover:text-esto-navy sm:block xl:ml-0"
-        >
-          Download
-        </a>
-        <a
-          href="/deck"
-          className="font-gotham ml-auto shrink-0 whitespace-nowrap rounded-esto bg-mmgy px-5 py-2.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:ml-6 xl:ml-0"
-        >
-          View the slides
-        </a>
+        <div className="ml-auto flex shrink-0 items-center gap-3 sm:gap-5">
+          <a
+            href="/downloads"
+            className="font-gotham hidden whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.12em] text-esto-navy/60 transition-colors hover:text-esto-navy xl:block"
+          >
+            Download
+          </a>
+          <a
+            href="/deck"
+            className="font-gotham hidden whitespace-nowrap rounded-esto bg-mmgy px-5 py-2.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 sm:block"
+          >
+            View the slides
+          </a>
+
+          {/* The way into the content on anything narrower than a laptop.
+              The section nav is the only route to the middle of a 20,000px
+              page, and hiding it below `xl` without putting it anywhere else
+              left the article unreachable on a phone — which is most of the
+              people following a link from a conference. */}
+          <button
+            type="button"
+            onClick={() => setOpen(v => !v)}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="flex shrink-0 items-center gap-2.5 rounded-esto border border-esto-navy/20 px-4 py-2.5 text-esto-navy transition-colors hover:bg-esto-navy/5 xl:hidden"
+          >
+            <span className="font-gotham text-[12px] font-black uppercase tracking-[0.14em]">
+              {open ? 'Close' : 'Menu'}
+            </span>
+            <span aria-hidden="true" className="flex h-3 w-4 flex-col justify-between">
+              <span
+                className={`block h-[2px] w-full bg-current transition-transform ${open ? 'translate-y-[5px] rotate-45' : ''}`}
+              />
+              <span className={`block h-[2px] w-full bg-current transition-opacity ${open ? 'opacity-0' : ''}`} />
+              <span
+                className={`block h-[2px] w-full bg-current transition-transform ${open ? '-translate-y-[5px] -rotate-45' : ''}`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
+
+      {open && (
+        <div
+          id="site-menu"
+          className="max-h-[calc(100vh-68px)] overflow-y-auto border-t border-esto-navy/10 bg-esto-white px-5 pb-8 pt-2 sm:px-8 xl:hidden"
+        >
+          <nav className="mx-auto max-w-[1180px]">
+            {SECTIONS.map(s => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                onClick={() => setOpen(false)}
+                className={`font-gotham block border-b border-esto-navy/10 py-4 text-[16px] font-bold uppercase tracking-[0.1em] transition-colors ${
+                  active === s.id ? 'text-mmgy' : 'text-esto-navy hover:text-mmgy'
+                }`}
+              >
+                {s.label}
+              </a>
+            ))}
+            <div className="mt-7 flex flex-col gap-3">
+              <a
+                href="/deck"
+                className="font-gotham rounded-esto bg-mmgy px-6 py-3.5 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-white"
+              >
+                View the slides
+              </a>
+              <a
+                href="/downloads"
+                className="font-gotham rounded-esto border border-esto-navy/25 px-6 py-3.5 text-center text-[13px] font-black uppercase tracking-[0.12em] text-esto-navy"
+              >
+                Download the data
+              </a>
+              <a
+                href={`mailto:${CONTACT_EMAIL}?subject=Beyond%20Search%20%E2%80%94%20ESTO%202026`}
+                className="font-gotham mt-1 text-center text-[14px] font-bold text-esto-navy/60"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   )
 }
