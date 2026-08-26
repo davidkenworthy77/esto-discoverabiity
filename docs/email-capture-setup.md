@@ -59,13 +59,24 @@ export const CAPTURE_ENDPOINT = 'https://script.google.com/macros/s/AKfycb…/ex
 
 Commit and push. Vercel redeploys, and the next download writes a row.
 
-## 5. Check it
+## 5. If you ever edit the script
+
+This is the one that catches everyone. To keep the **same URL**:
+
+**Deploy → Manage deployments → pencil icon → Version: New version → Deploy.**
+
+If you use **New deployment** instead you get a *brand new URL*, the old one
+keeps serving the old code, and the form carries on posting into the version you
+thought you had just changed.
+
+## 6. Check it
 
 Submit the form on `/downloads` with your own address and watch the row appear.
 If it does not:
 
-- Re-deploy after any script edit. Apps Script serves the **deployed** version,
-  not the saved one — this is the single most common cause.
+- Re-deploy after any script edit, as a **new version** of the existing
+  deployment (step 5). Apps Script serves the deployed version, not the saved
+  one — this is the single most common cause.
 - Confirm "Who has access" is **Anyone**, not "Anyone with a Google account".
 - The browser console will show the POST as opaque with no readable status. That
   is expected, not an error.
