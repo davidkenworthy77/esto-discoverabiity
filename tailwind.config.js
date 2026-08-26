@@ -42,6 +42,17 @@ export default {
              (accent5). The only non-guideline colour in the system. */
           mist: '#EAEAEA',
         },
+        /**
+         * MMGY orange — the agency's own brand, not ESTO's.
+         *
+         * It is deliberately outside the `esto` scale so it can never be picked
+         * up by `tone()` and land on a slide by accident. It is legal on the
+         * website, which is MMGY's house; on the deck the agency mark is drawn
+         * monochrome in the slide's ink instead, because this close to ESTO's
+         * coral (#E64A34) and Liberty Red (#C02A22) it reads as a third red
+         * that does not match either.
+         */
+        mmgy: '#F8340D',
       },
       borderRadius: {
         /* Primary CTA pill — brand guide, p.13 ("Rounded Corners: 35px"). */

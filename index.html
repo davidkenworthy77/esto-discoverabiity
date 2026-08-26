@@ -4,11 +4,65 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="/esto/logo/esto-logo-primary.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>ESTO 2026</title>
+
+    <!--
+      This was `noindex, nofollow` for the whole time the deck was a working
+      document. It is a public research page now, and a page about being read
+      by machines that tells every machine not to read it would be quite the
+      way to launch.
+    -->
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://esto.mmgyhorizon.ai/" />
+
+    <title>Beyond Search — Rethinking Destination Discoverability | MMGY</title>
+    <meta
+      name="description"
+      content="MMGY research presented at U.S. Travel's ESTO 2026: what actually happens when an AI assistant answers a question about your destination. 1,628 prompts, 17,272 searches and 24,878 traced citations across 22 DMOs."
+    />
+    <meta name="author" content="MMGY" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="MMGY" />
+    <meta property="og:title" content="Beyond Search — Rethinking Destination Discoverability" />
+    <meta
+      property="og:description"
+      content="MMGY research presented at U.S. Travel's ESTO 2026. 10.6 searches behind every destination question. 43.5% check your rivals. 36.3% of answers never read the live web at all."
+    />
+    <meta property="og:url" content="https://esto.mmgyhorizon.ai/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Beyond Search — Rethinking Destination Discoverability" />
+    <meta
+      name="twitter:description"
+      content="MMGY research presented at U.S. Travel's ESTO 2026 on how AI assistants actually answer questions about a destination."
+    />
   </head>
   <body>
     <div id="root"></div>
+
+    <!--
+      A hard floor for anything that does not run JavaScript.
+      This page is client-rendered, so a crawler that does not execute scripts
+      sees an empty div — which is precisely the failure mode the research
+      itself warns about ("if it only exists after JavaScript runs, many bots
+      never see it"). The real fix is prerendering the route to static HTML at
+      build time; until that is in, this is the summary and the numbers.
+    -->
+    <noscript>
+      <h1>Beyond Search — Rethinking Destination Discoverability</h1>
+      <p>
+        MMGY research, presented by David Kenworthy at U.S. Travel's ESTO 2026 in Philadelphia. Based on 1,628
+        prompts, 17,272 fan-out searches and 24,878 traced citations across 22 destination marketing organisations.
+      </p>
+      <ul>
+        <li>10.6 searches run behind every destination question.</li>
+        <li>1,115 bot searches for "official site" — the demand for you, by name.</li>
+        <li>43.5% of fan-out searches check a rival destination you did not pick.</li>
+        <li>36.3% of answers never read the live web at all — they come from training memory.</li>
+        <li>Your own site earns 1.4% of citations before a model names you, and 29.1% after.</li>
+      </ul>
+      <p>This page needs JavaScript enabled to display the full research.</p>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

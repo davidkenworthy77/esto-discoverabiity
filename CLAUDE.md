@@ -1,7 +1,17 @@
 # Beyond Search — working notes
 
-David's ESTO 2026 session, in U.S. Travel's ESTO brand. React 19 + Vite +
-Tailwind, no back end.
+David's ESTO 2026 session, in U.S. Travel's ESTO brand, plus the public write-up
+of it. React 19 + Vite + Tailwind, no back end.
+
+**Two houses, one repo.** The deck is U.S. Travel's brand. The website at `/` is
+MMGY's, and it is where the research is published (esto.mmgyhorizon.ai). MMGY
+orange is legal on the site and illegal on a slide — see the colour rules below.
+
+| Route | What |
+|---|---|
+| `/` | The written version. The public front door. |
+| `/deck` | The talk as presented. `?mode=scroll` to send it, `?templates=1` for the layout appendix, `?still=1` to freeze the builds. |
+| `/kit` | The style library. |
 
 **The copy is not ours.** It comes from the wireframe document and David has
 signed it off. Layout, diagrams, colour and build order are ours to decide;
@@ -28,7 +38,12 @@ npm run build      # tsc -b && vite build — must pass before anything ships
 | `src/deck/types.ts` | The slide kinds. Adding a kind starts here. |
 | `src/deck/panels.tsx` | The panel vocabulary — what goes in a column. |
 | `src/deck/render.tsx` | Data → slides. One arm per kind; per-kind defaults live here. |
-| `src/deck/archive.tsx` | The layout appendix, kept as backup slides after Q&A. |
+| `src/deck/archive.tsx` | The layout appendix. **Never delete.** Off the public deck; reachable at `/deck?templates=1`. |
+| `src/pages/Site.tsx` | **The website.** The talk, rewritten for reading. |
+| `src/site/Layout.tsx` | The site's chrome — header, nav, footer, section primitives. |
+| `src/components/kit/MmgyLogo.tsx` | The agency mark. Mono on the deck, brand orange on the site. |
+| `index.html` | Meta, OG tags and the `noscript` floor. |
+| `vercel.json` · `public/_redirects` | SPA rewrites, so `/deck` survives a hard refresh. |
 | `src/components/kit/build.ts` | Click-through builds. Read this before adding one. |
 | `src/components/kit/Diagrams.tsx` | Radial, FanOut, Rings, Loop, BigCompare, Pipeline, Stack, Versus. |
 | `src/components/kit/Panels.tsx` | Callout, PlainList, DataTable, SearchLines, Sticker, tiles. |
@@ -61,6 +76,16 @@ npm run build      # tsc -b && vite build — must pass before anything ships
   block, and `invertBg` / `invertText` are the conclusion panel. Writing
   `text-esto-white` next to `accentBg` is a bug — on a Capitol or Navy slide the
   accent is Sky Blue, and white on Sky Blue is about 2:1.
+- **MMGY orange never touches a slide.** `#F8340D` lives outside the `esto`
+  scale in `tailwind.config.js` precisely so `tone()` can never reach it. It is
+  a few degrees from ESTO's coral (#E64A34) and Liberty Red (#C02A22); side by
+  side they read as one colour printed badly rather than two brands. On the deck
+  the agency mark is drawn monochrome in the slide's ink and captioned "Research
+  by" — a credit, not a second logo. On the website it is the real thing.
+- **The site reuses the deck's blocks.** The charts, tables and diagrams on `/`
+  are the same components the room saw, keeping their ESTO surfaces. The MMGY
+  house is the chrome around them. Do not restyle a block to match the site, and
+  do not let the site's orange leak into one.
 - **Third-party logos are monochrome.** `ModelMark` draws every AI product in
   `currentColor` and flattens each vendor SVG to one path. Two reasons, and the
   second is the one that bit: six brand colourways would each be off-palette,
@@ -150,6 +175,12 @@ blank screenshot is usually that, not a broken block. Confirm with
 ## Open
 
 Tracked in full at the bottom of `SPEAKER-NOTES.md`. The short version:
+
+- **The site is client-rendered, and the research says not to be.** A crawler
+  that does not execute JavaScript gets an empty `<div id="root">` — the exact
+  failure the deck warns about on S08. `index.html` carries a `noscript` summary
+  with the headline numbers as a floor, but the real fix is prerendering `/` and
+  `/deck` to static HTML at build time. Worth doing before the page is promoted.
 
 - **Scan-test the S35 QR** on a phone before the show. It was cropped out of a
   LinkedIn share card and squared up with a quiet zone; the code itself is

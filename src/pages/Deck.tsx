@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Stage, type StageMode } from '../components/Stage'
 import { renderDeck } from '../deck/render'
-import { deck } from '../deck/content'
+import { deck, deckWithTemplates } from '../deck/content'
 
 /**
  * The deck itself.
@@ -12,7 +12,14 @@ import { deck } from '../deck/content'
  * scroll for the follow-up email.
  */
 export default function Deck() {
-  const slides = useMemo(() => renderDeck(deck), [])
+  // `?templates=1` appends the layout appendix. Read once, at mount — it is a
+  // different deck, not a toggle, so it must not follow the URL rewrites the
+  // mode effect does below (that is exactly how `still` once leaked).
+  const [withTemplates] = useState(
+    () => new URLSearchParams(window.location.search).get('templates') === '1',
+  )
+  const source = withTemplates ? deckWithTemplates : deck
+  const slides = useMemo(() => renderDeck(source), [source])
   const [mode, setMode] = useState<StageMode>(initialMode)
   const still = useStill()
 

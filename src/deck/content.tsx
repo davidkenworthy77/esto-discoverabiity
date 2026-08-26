@@ -1864,6 +1864,23 @@ export const deck: Deck = {
       },
     },
 
-    ...archiveSlides,
   ],
+}
+
+/**
+ * The deck plus the layout appendix.
+ *
+ * The templates used to be spliced onto the end of `deck` itself, which was
+ * right while this was a private repo and the deck was a working document —
+ * they were backup slides for Q&A. It is wrong now the deck is published: a
+ * public reader hitting Q&A and then falling into twenty-seven specimen
+ * layouts reads as a deck that was shipped by accident.
+ *
+ * So they are off the public deck and behind `/deck?templates=1` instead.
+ * Nothing is deleted, nothing is moved, and `archive.tsx` is untouched — the
+ * appendix is one query parameter away whenever a layout is needed again.
+ */
+export const deckWithTemplates: Deck = {
+  ...deck,
+  slides: [...deck.slides, ...archiveSlides],
 }

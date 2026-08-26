@@ -1,0 +1,10 @@
+# Beyond Search — MMGY research for U.S. Travel's ESTO 2026.
+#
+# The whole point of this research is that AI crawlers decide what gets said
+# about a destination. Blocking them here would be an odd way to make it.
+# Everything is open, to everyone.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://esto.mmgyhorizon.ai/sitemap.xml

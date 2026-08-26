@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { EstoLogo, logoVariantFor } from './kit/Brand'
+import { MmgyLogo } from './kit/MmgyLogo'
 import { tone, SurfaceContext, type Surface } from './kit/theme'
 
 /**
@@ -90,7 +91,20 @@ export function Slide({
           className="pointer-events-none absolute bottom-9 flex items-end justify-between"
           style={CHROME_INSET[chromeSide]}
         >
-          <EstoLogo variant={logoVariantFor(surface)} width={120} bare />
+          {/* The client's mark leads; ours follows, half its size and in the
+              slide's own ink. The deck is U.S. Travel's brand and the agency
+              credit has to read as a credit, not as a second logo competing
+              with the first — see MmgyLogo for why it is never orange here. */}
+          <div className="flex items-end gap-5">
+            <EstoLogo variant={logoVariantFor(surface)} width={120} bare />
+            <span className={`mb-[6px] block h-7 w-px ${t.faint} bg-current opacity-30`} />
+            <div className="mb-[6px] flex items-center gap-2">
+              <span className={`font-gotham font-black text-[9px] uppercase tracking-[0.16em] ${t.faint}`}>
+                Research by
+              </span>
+              <MmgyLogo width={40} surface={surface} title="MMGY" />
+            </div>
+          </div>
           <div className="flex items-baseline gap-5 pb-2">
             {section && (
               <span className={`font-gotham font-black text-[12px] uppercase tracking-[0.18em] ${t.faint}`}>

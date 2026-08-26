@@ -1,0 +1,291 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import { motion } from 'framer-motion'
+import { EASE } from '../components/kit/motion'
+import { EstoLogo } from '../components/kit/Brand'
+import { MmgyLogo } from '../components/kit/MmgyLogo'
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE SITE — chrome and primitives for the written version of the talk.
+
+   Two houses, one page. The research artefacts keep their ESTO palette,
+   because that is what they looked like in the room and they are the client's
+   brand. Everything around them — header, links, buttons, footer — is MMGY's,
+   and MMGY orange appears only there.
+
+   Keeping the two apart is not fussiness. #F8340D sits a few degrees from
+   ESTO's coral (#E64A34) and Liberty Red (#C02A22); side by side they read as
+   one colour printed badly rather than two brands. So the orange never touches
+   a block, and no block ever borrows the orange.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+export interface SiteSection {
+  id: string
+  label: string
+}
+
+export const SECTIONS: SiteSection[] = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'how-it-works', label: 'How it works' },
+  { id: 'measuring', label: 'Measuring' },
+  { id: 'how-we-win', label: 'How we win' },
+  { id: 'sources', label: 'Sources' },
+]
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+export function SiteHeader() {
+  const active = useActiveSection()
+  const [solid, setSolid] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors ${
+        solid ? 'border-esto-navy/10 bg-esto-white/95 backdrop-blur' : 'border-transparent bg-esto-white'
+      }`}
+    >
+      <div className="mx-auto flex h-[68px] max-w-[1180px] items-center gap-6 px-5 sm:px-8">
+        <a href="#top" className="flex shrink-0 items-center gap-3" aria-label="MMGY — Beyond Search">
+          <MmgyLogo variant="brand" width={34} title="" />
+          <span className="font-citrus hidden text-[19px] uppercase leading-none text-esto-navy sm:block">
+            Beyond Search
+          </span>
+        </a>
+
+        <nav className="ml-auto hidden items-center gap-7 lg:flex">
+          {SECTIONS.map(s => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className={`font-gotham text-[13px] font-bold uppercase tracking-[0.12em] transition-colors ${
+                active === s.id ? 'text-mmgy' : 'text-esto-navy/60 hover:text-esto-navy'
+              }`}
+            >
+              {s.label}
+            </a>
+          ))}
+        </nav>
+
+        <a
+          href="/deck"
+          className="font-gotham ml-auto shrink-0 rounded-esto bg-mmgy px-5 py-2.5 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90 lg:ml-0"
+        >
+          View the slides
+        </a>
+      </div>
+    </header>
+  )
+}
+
+/**
+ * Which section the reader is in.
+ *
+ * IntersectionObserver rather than a scroll handler that measures offsets: the
+ * figures on this page are kit blocks that animate in on mount, so element
+ * heights change after first paint and any cached offset is wrong by the time
+ * it is read.
+ */
+function useActiveSection(): string {
+  const [active, setActive] = useState(SECTIONS[0].id)
+  useEffect(() => {
+    const seen = new Map<string, number>()
+    const io = new IntersectionObserver(
+      entries => {
+        entries.forEach(e => seen.set(e.target.id, e.intersectionRatio))
+        let best = ''
+        let ratio = 0
+        seen.forEach((r, id) => {
+          if (r > ratio) {
+            ratio = r
+            best = id
+          }
+        })
+        if (best) setActive(best)
+      },
+      { rootMargin: '-68px 0px -55% 0px', threshold: [0, 0.1, 0.5, 1] },
+    )
+    SECTIONS.forEach(s => {
+      const el = document.getElementById(s.id)
+      if (el) io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [])
+  return active
+}
+
+/* ── Page furniture ──────────────────────────────────────────────────────── */
+
+/** The reading column. Figures break out of it; prose never does. */
+export function Prose({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`mx-auto max-w-[720px] ${className}`}>{children}</div>
+}
+
+/** The wider column, for figures that need the room. */
+export function Wide({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`mx-auto max-w-[1000px] ${className}`}>{children}</div>
+}
+
+export function Section({
+  id,
+  band = false,
+  children,
+}: {
+  id?: string
+  /** Mist ground, to separate one part of the argument from the next. */
+  band?: boolean
+  children: ReactNode
+}) {
+  return (
+    <section id={id} className={`scroll-mt-[68px] px-5 py-20 sm:px-8 sm:py-28 ${band ? 'bg-esto-mist' : ''}`}>
+      {children}
+    </section>
+  )
+}
+
+/** The number-and-name that opens each of the three parts. */
+export function PartOpener({ kicker, title, lede }: { kicker: string; title: string; lede: ReactNode }) {
+  return (
+    <Prose className="mb-16">
+      <Rise>
+        <p className="font-gotham mb-5 text-[13px] font-black uppercase tracking-[0.18em] text-mmgy">{kicker}</p>
+        <h2 className="font-citrus text-[40px] uppercase leading-[1.05] text-esto-navy sm:text-[56px]">{title}</h2>
+        <p className="font-gotham mt-6 text-[19px] leading-[1.6] text-esto-navy/75">{lede}</p>
+      </Rise>
+    </Prose>
+  )
+}
+
+export function H3({ children, id }: { children: ReactNode; id?: string }) {
+  return (
+    <Rise>
+      <h3
+        id={id}
+        className="font-citrus mt-16 scroll-mt-[84px] text-[26px] uppercase leading-[1.15] text-esto-navy sm:text-[32px]"
+      >
+        {children}
+      </h3>
+    </Rise>
+  )
+}
+
+export function P({ children }: { children: ReactNode }) {
+  return (
+    <Rise>
+      <p className="font-gotham mt-5 text-[17px] leading-[1.7] text-esto-navy/85">{children}</p>
+    </Rise>
+  )
+}
+
+/**
+ * A figure lifted straight from the deck.
+ *
+ * The caption is the point: on the page nobody is standing next to the chart
+ * telling you what it means, so every figure has to say what it is and what it
+ * shows. `scroll` wraps wide diagrams — the kit's are sized for a 1600px canvas
+ * — so they scroll inside their own box instead of the page scrolling sideways.
+ */
+export function Figure({
+  caption,
+  source,
+  scroll = false,
+  children,
+}: {
+  caption?: ReactNode
+  source?: string
+  scroll?: boolean
+  children: ReactNode
+}) {
+  return (
+    <Rise>
+      <figure className="mt-10">
+        <div className={scroll ? '-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0' : ''}>{children}</div>
+        {(caption || source) && (
+          <figcaption className="font-gotham mt-4 text-[14px] leading-[1.5] text-esto-navy/55">
+            {caption}
+            {source && <span className="mt-1 block text-[12px] text-esto-navy/40">{source}</span>}
+          </figcaption>
+        )}
+      </figure>
+    </Rise>
+  )
+}
+
+/** A number the argument turns on, pulled out of the prose. */
+export function Pull({ value, label }: { value: string; label: ReactNode }) {
+  return (
+    <Rise>
+      <div className="mt-10 border-l-[5px] border-mmgy pl-6">
+        <p className="font-citrus text-[52px] leading-none text-esto-navy sm:text-[64px]">{value}</p>
+        <p className="font-gotham mt-3 text-[16px] leading-[1.5] text-esto-navy/70">{label}</p>
+      </div>
+    </Rise>
+  )
+}
+
+/** Rise-in on scroll. One place, so the whole page shares a motion signature. */
+export function Rise({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.55, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-esto-navy px-5 py-20 sm:px-8">
+      <div className="mx-auto max-w-[1000px]">
+        <div className="flex flex-col gap-12 sm:flex-row sm:items-start sm:justify-between">
+          <div className="max-w-[420px]">
+            <MmgyLogo variant="brand" width={64} title="MMGY" />
+            <p className="font-gotham mt-6 text-[16px] leading-[1.6] text-esto-white/80">
+              This research was produced by MMGY and presented at U.S. Travel's ESTO 2026 in Philadelphia. The
+              findings come from our own corpus of DMO prompts, searches and citations.
+            </p>
+            <a
+              href="https://www.mmgy.com"
+              className="font-gotham mt-6 inline-block text-[14px] font-black uppercase tracking-[0.14em] text-mmgy transition-opacity hover:opacity-80"
+            >
+              mmgy.com →
+            </a>
+          </div>
+
+          <div className="flex flex-col gap-8 sm:items-end">
+            <div className="sm:text-right">
+              <p className="font-gotham text-[12px] font-black uppercase tracking-[0.18em] text-esto-white/45">
+                Presented at
+              </p>
+              <div className="mt-3 sm:flex sm:justify-end">
+                <EstoLogo variant="white" width={128} bare />
+              </div>
+            </div>
+            <a
+              href="/deck"
+              className="font-gotham rounded-esto bg-mmgy px-6 py-3 text-[13px] font-black uppercase tracking-[0.12em] text-esto-white transition-opacity hover:opacity-90"
+            >
+              View the slides
+            </a>
+          </div>
+        </div>
+
+        <p className="font-gotham mt-16 border-t border-esto-white/15 pt-8 text-[13px] leading-[1.6] text-esto-white/40">
+          Beyond Search — Rethinking Destination Discoverability. David Kenworthy, Vice President, Product &amp;
+          Innovation, MMGY. U.S. Travel's ESTO 2026, Philadelphia.
+        </p>
+      </div>
+    </footer>
+  )
+}

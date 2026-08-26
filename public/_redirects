@@ -1,0 +1,4 @@
+# Netlify/Cloudflare Pages equivalent of vercel.json's rewrite. A client-routed
+# app 404s on a hard refresh of /deck without this — and /deck is the link
+# every page on the site points at.
+/*  /index.html  200
